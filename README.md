@@ -24,10 +24,3 @@ Attendance & Field-Tracking App — A React Native & Firebase mobile app built f
 
 Blocks.lk — A Sri Lankan cryptocurrency news and media platform built on Ghost CMS with custom themes and SEO optimization.
 
-📫 Connect with Me
-
-Website: andbandu.com
-
-Email: hi@andbandu.com
-
-LinkedIn: linkedin.com/in/andbandu
