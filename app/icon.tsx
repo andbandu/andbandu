@@ -25,7 +25,7 @@ export default function Icon() {
           border: "1.5px solid #F04E4E",
         }}
       >
-        L.
+        &amp;.
       </div>
     ),
     { ...size }

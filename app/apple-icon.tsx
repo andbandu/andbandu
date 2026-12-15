@@ -31,7 +31,7 @@ export default function AppleIcon() {
             fontWeight: 700,
           }}
         >
-          <span>L</span>
+          <span>&amp;</span>
           <span style={{ color: "#F04E4E" }}>.</span>
         </div>
       </div>
