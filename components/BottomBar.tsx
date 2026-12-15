@@ -1,5 +1,6 @@
 import { SITE_PROFILE } from "@/data/profile";
 import { FloatingChatWidget } from "./FloatingChatWidget";
+import { SectionScrollIndicator } from "./SectionScrollIndicator";
 import {
   FacebookIcon,
   GithubIcon,
@@ -15,7 +16,10 @@ export function BottomBar({
 }) {
   return (
     <div className="relative z-10 flex flex-wrap items-end justify-between gap-6 pt-5 lg:pt-2">
-      <div className="flex flex-wrap items-end gap-6 sm:gap-12 lg:gap-0">
+      <div
+        style={{ viewTransitionName: "site-socials" }}
+        className="flex flex-wrap items-end gap-6 sm:gap-12 lg:gap-0"
+      >
         <div
           aria-label="Social links"
           className={
@@ -73,7 +77,10 @@ export function BottomBar({
         </a>
       </div>
 
-      <FloatingChatWidget inline />
+      <div className="flex items-center gap-5 xl:gap-7">
+        <SectionScrollIndicator />
+        <FloatingChatWidget inline />
+      </div>
     </div>
   );
 }

@@ -75,7 +75,7 @@ export function ProjectDetailTabs({ project }: { project: Project }) {
       </div>
 
       {tab === "overview" && (
-        <div className="space-y-4 rounded-2xl border border-[#1e1e22] bg-[#0a0a0c] p-5 sm:p-6">
+        <div className="animate-panel-in space-y-4 rounded-2xl border border-[#1e1e22] bg-[#0a0a0c] p-5 sm:p-6">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-wider text-[#F04E4E]">
               Problem Statement
@@ -99,7 +99,7 @@ export function ProjectDetailTabs({ project }: { project: Project }) {
       )}
 
       {tab === "architecture" && (
-        <div className="grid gap-3 rounded-2xl border border-[#1e1e22] bg-[#0a0a0c] p-5 sm:grid-cols-2 sm:p-6">
+        <div className="animate-panel-in grid gap-3 rounded-2xl border border-[#1e1e22] bg-[#0a0a0c] p-5 sm:grid-cols-2 sm:p-6">
           {project.architecture.map((node) => (
             <div
               key={node.stage}
@@ -120,7 +120,7 @@ export function ProjectDetailTabs({ project }: { project: Project }) {
       )}
 
       {tab === "outcomes" && (
-        <div className="grid gap-4 rounded-2xl border border-[#1e1e22] bg-[#0a0a0c] p-5 sm:grid-cols-2 sm:p-6">
+        <div className="animate-panel-in grid gap-4 rounded-2xl border border-[#1e1e22] bg-[#0a0a0c] p-5 sm:grid-cols-2 sm:p-6">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-wider text-[#F04E4E]">
               Key Decisions

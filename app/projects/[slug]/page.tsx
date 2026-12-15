@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { BottomBar } from "@/components/BottomBar";
 import { GeometricAccents } from "@/components/GeometricAccents";
 import { JsonLd } from "@/components/JsonLd";
+import { PageTransitionShell } from "@/components/PageTransitionShell";
 import { PortfolioHeader } from "@/components/PortfolioHeader";
 import { ProjectDetailTabs } from "@/components/ProjectDetailTabs";
 import { DISCIPLINE_MAP, SITE_PROFILE } from "@/data/profile";
@@ -93,15 +94,20 @@ export default async function ProjectDetailPage({
         id="main-content"
         className={`relative z-10 flex w-full flex-1 flex-col justify-between pt-2 pb-6 lg:min-h-0 lg:pt-0 lg:pb-8 ${PAGE_GUTTER_X}`}
       >
-        <GeometricAccents compact />
+        <PageTransitionShell>
+          <GeometricAccents compact />
 
-        <div className="grid flex-1 grid-cols-1 items-center gap-8 py-4 lg:min-h-0 lg:grid-cols-12 lg:gap-10 lg:py-0">
-          {/* Left Visual & Navigation Column */}
-          <div className="space-y-4 lg:col-span-6">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#737373]">
-              <Link href="/projects" className="hover:text-white">
-                Projects
-              </Link>
+          <div className="grid flex-1 grid-cols-1 items-center gap-8 py-4 lg:min-h-0 lg:grid-cols-12 lg:gap-10 lg:py-0">
+            {/* Left Visual & Navigation Column */}
+            <div className="space-y-4 lg:col-span-6">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#737373]">
+                <Link
+                  href="/projects"
+                  transitionTypes={["nav-back"]}
+                  className="hover:text-white"
+                >
+                  Projects
+                </Link>
               <span>/</span>
               <span className="text-[#F04E4E]">{primary.name}</span>
               <span>·</span>
@@ -158,8 +164,9 @@ export default async function ProjectDetailPage({
                 {previousProject && (
                   <Link
                     href={`/projects/${previousProject.slug}`}
+                    transitionTypes={["nav-back"]}
                     aria-label={`Previous: ${previousProject.title}`}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#26262a] bg-[#0a0a0c] text-[#A3A3A3] hover:border-[#F04E4E] hover:text-white"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#26262a] bg-[#0a0a0c] text-[#A3A3A3] transition-colors hover:border-[#F04E4E] hover:text-white"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                   </Link>
@@ -167,8 +174,9 @@ export default async function ProjectDetailPage({
                 {nextProject && (
                   <Link
                     href={`/projects/${nextProject.slug}`}
+                    transitionTypes={["nav-forward"]}
                     aria-label={`Next: ${nextProject.title}`}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#26262a] bg-[#0a0a0c] text-[#A3A3A3] hover:border-[#F04E4E] hover:text-white"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#26262a] bg-[#0a0a0c] text-[#A3A3A3] transition-colors hover:border-[#F04E4E] hover:text-white"
                   >
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -181,7 +189,8 @@ export default async function ProjectDetailPage({
           <div className="lg:col-span-6">
             <ProjectDetailTabs project={project} />
           </div>
-        </div>
+          </div>
+        </PageTransitionShell>
 
         <BottomBar />
       </main>

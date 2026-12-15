@@ -4,6 +4,7 @@ import { BottomBar } from "@/components/BottomBar";
 import { ContactBriefBuilder } from "@/components/ContactBriefBuilder";
 import { GeometricAccents } from "@/components/GeometricAccents";
 import { JsonLd } from "@/components/JsonLd";
+import { PageTransitionShell } from "@/components/PageTransitionShell";
 import { PortfolioHeader } from "@/components/PortfolioHeader";
 import { SITE_PROFILE } from "@/data/profile";
 import { PAGE_GUTTER_X } from "@/lib/layout";
@@ -52,9 +53,10 @@ export default function ContactPage() {
         id="main-content"
         className={`relative z-10 flex w-full flex-1 flex-col justify-between pt-2 pb-6 lg:min-h-0 lg:pt-0 lg:pb-8 ${PAGE_GUTTER_X}`}
       >
-        <GeometricAccents compact />
+        <PageTransitionShell>
+          <GeometricAccents compact />
 
-        <div className="grid flex-1 grid-cols-1 items-center gap-10 py-4 lg:min-h-0 lg:grid-cols-12 lg:gap-12 lg:py-0">
+          <div className="grid flex-1 grid-cols-1 items-center gap-10 py-4 lg:min-h-0 lg:grid-cols-12 lg:gap-12 lg:py-0">
           <div className="space-y-5 lg:col-span-5">
             <p className="text-xs font-medium tracking-wide text-[#F04E4E]">
               Contact · {SITE_PROFILE.domain}
@@ -112,7 +114,8 @@ export default function ContactPage() {
           <div className="lg:col-span-7">
             <ContactBriefBuilder />
           </div>
-        </div>
+          </div>
+        </PageTransitionShell>
 
         <BottomBar />
       </main>

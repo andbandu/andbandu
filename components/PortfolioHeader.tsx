@@ -5,16 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { SITE_PROFILE } from "@/data/profile";
-import { PAGE_GUTTER_X } from "@/lib/layout";
+import {
+  getNavigationTransitionTypes,
+  PAGE_GUTTER_X,
+  SITE_SECTIONS,
+} from "@/lib/layout";
 import { GithubIcon, LinkedinIcon, TwitterIcon } from "./SocialIcons";
-
-const DRAWER_LINKS = [
-  { href: "/", label: "Home", index: "01" },
-  { href: "/projects", label: "Projects", index: "02" },
-  { href: "/certificates", label: "Certificates", index: "03" },
-  { href: "/about", label: "About & Skills", index: "04" },
-  { href: "/contact", label: "Contact", index: "05" },
-] as const;
 
 export function PortfolioHeader({ fullWidth = true }: { fullWidth?: boolean }) {
   const pathname = usePathname();
@@ -39,7 +35,10 @@ export function PortfolioHeader({ fullWidth = true }: { fullWidth?: boolean }) {
 
   return (
     <>
-      <header className="relative z-30 w-full shrink-0">
+      <header
+        style={{ viewTransitionName: "site-header" }}
+        className="relative z-30 w-full shrink-0"
+      >
         <div
           className={`flex h-16 items-center justify-between sm:h-20 xl:h-24 ${containerClass}`}
         >
@@ -47,6 +46,7 @@ export function PortfolioHeader({ fullWidth = true }: { fullWidth?: boolean }) {
             <div className="lg:w-44 lg:shrink-0 xl:w-52">
               <Link
                 href="/"
+                transitionTypes={getNavigationTransitionTypes(pathname, "/")}
                 className="group relative inline-flex items-baseline font-serif text-xl font-bold tracking-tight text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F04E4E] sm:text-2xl lg:text-[26px] xl:text-3xl"
               >
                 <span>{SITE_PROFILE.shortName}</span>
@@ -87,11 +87,12 @@ export function PortfolioHeader({ fullWidth = true }: { fullWidth?: boolean }) {
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          className={`fixed inset-0 z-50 flex flex-col justify-between bg-black/98 pb-6 backdrop-blur-md sm:pb-8 xl:pb-10 ${PAGE_GUTTER_X}`}
+          className={`animate-drawer-in fixed inset-0 z-50 flex flex-col justify-between bg-black/98 pb-6 backdrop-blur-md sm:pb-8 xl:pb-10 ${PAGE_GUTTER_X}`}
         >
           <div className="flex h-16 w-full shrink-0 items-center justify-between sm:h-20 xl:h-24">
             <Link
               href="/"
+              transitionTypes={getNavigationTransitionTypes(pathname, "/")}
               onClick={() => setDrawerOpen(false)}
               className="inline-flex items-baseline font-serif text-xl font-bold tracking-tight text-white sm:text-2xl lg:text-[26px] xl:text-3xl"
             >
@@ -114,16 +115,24 @@ export function PortfolioHeader({ fullWidth = true }: { fullWidth?: boolean }) {
 
           <nav aria-label="Drawer navigation" className="w-full py-6">
             <ul className="divide-y divide-[#1e1e22]">
-              {DRAWER_LINKS.map((item) => {
+              {SITE_SECTIONS.map((item, idx) => {
                 const active =
                   item.href === "/"
                     ? pathname === "/"
                     : pathname === item.href ||
                       pathname.startsWith(`${item.href}/`);
                 return (
-                  <li key={item.href}>
+                  <li
+                    key={item.href}
+                    style={{ animationDelay: `${idx * 45}ms` }}
+                    className="animate-panel-in"
+                  >
                     <Link
                       href={item.href}
+                      transitionTypes={getNavigationTransitionTypes(
+                        pathname,
+                        item.href
+                      )}
                       onClick={() => setDrawerOpen(false)}
                       aria-current={active ? "page" : undefined}
                       className="group flex items-center justify-between py-4 transition-colors sm:py-5"

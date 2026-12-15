@@ -3,6 +3,7 @@ import { BottomBar } from "@/components/BottomBar";
 import { CertificatesClient } from "@/components/CertificatesClient";
 import { GeometricAccents } from "@/components/GeometricAccents";
 import { JsonLd } from "@/components/JsonLd";
+import { PageTransitionShell } from "@/components/PageTransitionShell";
 import { PortfolioHeader } from "@/components/PortfolioHeader";
 import { DISCIPLINE_MAP, SITE_PROFILE } from "@/data/profile";
 import { PAGE_GUTTER_X } from "@/lib/layout";
@@ -63,11 +64,13 @@ export default function CertificatesPage() {
         id="main-content"
         className={`relative z-10 flex w-full flex-1 flex-col justify-between pt-2 pb-6 lg:min-h-0 lg:pt-0 lg:pb-8 ${PAGE_GUTTER_X}`}
       >
-        <GeometricAccents
-          compact
-          className="lg:top-1 lg:right-44 xl:right-48 2xl:right-52"
-        />
-        <CertificatesClient items={SITE_PROFILE.certifications} />
+        <PageTransitionShell>
+          <GeometricAccents
+            compact
+            className="right-0 lg:top-[4.25rem] xl:top-[4.75rem]"
+          />
+          <CertificatesClient items={SITE_PROFILE.certifications} />
+        </PageTransitionShell>
         <BottomBar />
       </main>
     </div>

@@ -52,6 +52,250 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* --------------------------------------------------------------------------
+ * Editorial Motion & Keyframes
+ * -------------------------------------------------------------------------- */
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes portraitReveal {
+  from {
+    opacity: 0.72;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes floatReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-4px, 5px, 0);
+  }
+}
+
+@keyframes auraPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawerIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scrollCue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+
+.animate-hero-up {
+  animation: heroFadeUp 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-portrait-reveal {
+  animation: portraitReveal 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 5.5s ease-in-out infinite;
+}
+
+.animate-aura-pulse {
+  animation: auraPulse 7s ease-in-out infinite;
+}
+
+.animate-panel-in {
+  animation: panelIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-drawer-in {
+  animation: drawerIn 220ms ease-out both;
+}
+
+.animate-scroll-cue {
+  animation: scrollCue 2.2s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+ * App Router View Transitions (Scroll & Directional Navigation)
+ * -------------------------------------------------------------------------- */
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header),
+::view-transition-group(site-chat) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header),
+::view-transition-old(site-chat) {
+  display: none;
+}
+
+::view-transition-new(site-header),
+::view-transition-new(site-chat) {
+  animation: none;
+}
+
+::view-transition-group(site-socials),
+::view-transition-group(site-section-nav) {
+  z-index: 95;
+}
+
+::view-transition-old(site-socials),
+::view-transition-old(site-section-nav) {
+  animation: vtFade 180ms ease-out both reverse;
+}
+
+::view-transition-new(site-socials),
+::view-transition-new(site-section-nav) {
+  animation: vtFade 240ms ease-out 100ms both;
+}
+
+::view-transition-old(.scroll-down) {
+  --vt-y: -28px;
+  animation:
+    180ms ease-in both vtFade reverse,
+    380ms cubic-bezier(0.22, 1, 0.36, 1) both vtSlideY reverse;
+}
+
+::view-transition-new(.scroll-down) {
+  --vt-y: 28px;
+  animation:
+    260ms ease-out 110ms both vtFade,
+    420ms cubic-bezier(0.22, 1, 0.36, 1) both vtSlideY;
+}
+
+::view-transition-old(.scroll-up) {
+  --vt-y: 28px;
+  animation:
+    180ms ease-in both vtFade reverse,
+    380ms cubic-bezier(0.22, 1, 0.36, 1) both vtSlideY reverse;
+}
+
+::view-transition-new(.scroll-up) {
+  --vt-y: -28px;
+  animation:
+    260ms ease-out 110ms both vtFade,
+    420ms cubic-bezier(0.22, 1, 0.36, 1) both vtSlideY;
+}
+
+::view-transition-old(.nav-forward) {
+  --vt-x: -40px;
+  animation:
+    160ms ease-in both vtFade reverse,
+    360ms cubic-bezier(0.22, 1, 0.36, 1) both vtSlideX reverse;
+}
+
+::view-transition-new(.nav-forward) {
+  --vt-x: 40px;
+  animation:
+    240ms ease-out 110ms both vtFade,
+    380ms cubic-bezier(0.22, 1, 0.36, 1) both vtSlideX;
+}
+
+::view-transition-old(.nav-back) {
+  --vt-x: 40px;
+  animation:
+    160ms ease-in both vtFade reverse,
+    360ms cubic-bezier(0.22, 1, 0.36, 1) both vtSlideX reverse;
+}
+
+::view-transition-new(.nav-back) {
+  --vt-x: -40px;
+  animation:
+    240ms ease-out 110ms both vtFade,
+    380ms cubic-bezier(0.22, 1, 0.36, 1) both vtSlideX;
+}
+
+@keyframes vtFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vtSlideY {
+  from {
+    transform: translateY(var(--vt-y, 0px));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes vtSlideX {
+  from {
+    transform: translateX(var(--vt-x, 0px));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -63,5 +307,12 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }

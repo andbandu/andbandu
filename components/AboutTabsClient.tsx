@@ -95,7 +95,10 @@ export function AboutTabsClient() {
             })}
           </div>
 
-          <div className="rounded-2xl border border-[#1e1e22] bg-[#0a0a0c] p-6">
+          <div
+            key={activeDiscipline.id}
+            className="animate-panel-in rounded-2xl border border-[#1e1e22] bg-[#0a0a0c] p-6"
+          >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#26262a] bg-black text-[#F04E4E]">
@@ -115,6 +118,7 @@ export function AboutTabsClient() {
 
               <Link
                 href={`/projects?discipline=${activeDiscipline.id}`}
+                transitionTypes={["scroll-up"]}
                 className="inline-flex items-center gap-1.5 font-mono text-xs text-[#22D3EE] hover:underline"
               >
                 <span>Projects</span>
@@ -141,7 +145,7 @@ export function AboutTabsClient() {
           </div>
         </div>
       ) : (
-        <div className="space-y-4 lg:max-h-[calc(100dvh-19rem)] lg:overflow-y-auto lg:pr-1">
+        <div className="animate-panel-in space-y-4 lg:max-h-[calc(100dvh-19rem)] lg:overflow-y-auto lg:pr-1">
           {SITE_PROFILE.experience.map((item) => (
             <div
               key={item.period}

@@ -1,15 +1,18 @@
 "use client";
 
-import Link from "next/link";
 import { MessageSquare, Send, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLayoutEffect, useState } from "react";
 import { SITE_PROFILE } from "@/data/profile";
+import { getNavigationTransitionTypes } from "@/lib/layout";
 
 export function FloatingChatWidget({
   inline = false,
 }: {
   inline?: boolean;
 }) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState("");
 
@@ -25,6 +28,7 @@ export function FloatingChatWidget({
 
   return (
     <div
+      style={{ viewTransitionName: inline ? "site-chat" : undefined }}
       className={
         inline
           ? "relative inline-flex flex-col items-end"
@@ -35,7 +39,7 @@ export function FloatingChatWidget({
         <div
           role="dialog"
           aria-label="Quick message"
-          className="absolute right-0 bottom-10 z-50 w-80 rounded-2xl border border-[#26262a] bg-[#0b0b0d] p-5 shadow-2xl"
+          className="animate-panel-in absolute right-0 bottom-10 z-50 w-80 rounded-2xl border border-[#26262a] bg-[#0b0b0d] p-5 shadow-2xl"
         >
           <div className="flex items-center justify-between border-b border-[#1e1e22] pb-3">
             <div className="flex items-center gap-2.5">
@@ -77,6 +81,10 @@ export function FloatingChatWidget({
             <div className="flex items-center justify-between gap-2">
               <Link
                 href="/contact"
+                transitionTypes={getNavigationTransitionTypes(
+                  pathname,
+                  "/contact"
+                )}
                 onClick={() => setOpen(false)}
                 className="text-xs text-[#A3A3A3] hover:text-white"
               >
@@ -103,6 +111,10 @@ export function FloatingChatWidget({
         <span>Let&apos;s Chat</span>
         <span className="relative inline-flex items-center justify-center text-white">
           <MessageSquare className="h-5 w-5 fill-white text-white xl:h-6 xl:w-6" />
+          <span
+            className="animate-ping absolute -top-0.5 right-0 h-2.5 w-2.5 rounded-full bg-[#34D399]/70"
+            aria-hidden="true"
+          />
           <span
             className="absolute -top-0.5 right-0 h-2.5 w-2.5 rounded-full bg-[#34D399] ring-2 ring-black"
             aria-hidden="true"

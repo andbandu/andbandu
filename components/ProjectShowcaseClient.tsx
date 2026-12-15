@@ -1,12 +1,13 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { DISCIPLINES, DISCIPLINE_MAP, type DisciplineId } from "@/data/profile";
 import type { Project } from "@/data/projects";
+import { IndexPageHeader } from "./IndexPageHeader";
 
 type FilterValue = "all" | DisciplineId;
 
@@ -58,83 +59,37 @@ function ProjectShowcaseView({
 
   const primary = DISCIPLINE_MAP[activeProject.primaryDiscipline];
 
+  const filterOptions = [
+    {
+      id: "all",
+      label: "All",
+      count: projects.length,
+      active: activeDiscipline === "all",
+    },
+    ...DISCIPLINES.map((discipline) => ({
+      id: discipline.id,
+      label: discipline.shortName,
+      count: projects.filter((p) => p.disciplines.includes(discipline.id))
+        .length,
+      active: activeDiscipline === discipline.id,
+    })),
+  ];
+
   return (
     <div className="flex flex-1 flex-col justify-between gap-5 lg:min-h-0 lg:gap-6">
-      {/* Top Bar: Heading + Discipline Filter Pills + Stepper */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[#18181b] pb-4 lg:flex-row lg:items-end">
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <h1 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl xl:text-[2.65rem]">
-              Selected <span className="text-[#F04E4E]">Projects</span>
-            </h1>
-            <span className="font-mono text-xs text-[#737373]">
-              {String(activeIndex + 1).padStart(2, "0")} /{" "}
-              {String(filtered.length).padStart(2, "0")}
-            </span>
-          </div>
-
-          <div
-            role="group"
-            aria-label="Filter projects by discipline"
-            className="flex flex-wrap items-center gap-x-5 gap-y-2"
-          >
-            <button
-              type="button"
-              onClick={() => onSelectDiscipline?.("all")}
-              aria-pressed={activeDiscipline === "all"}
-              className={`text-xs transition-colors sm:text-sm ${
-                activeDiscipline === "all"
-                  ? "font-medium text-[#F04E4E] underline decoration-[#F04E4E] decoration-2 underline-offset-8"
-                  : "text-[#A3A3A3] hover:text-white"
-              }`}
-            >
-              All ({projects.length})
-            </button>
-
-            {DISCIPLINES.map((discipline) => {
-              const count = projects.filter((p) =>
-                p.disciplines.includes(discipline.id)
-              ).length;
-              const active = activeDiscipline === discipline.id;
-              return (
-                <button
-                  key={discipline.id}
-                  type="button"
-                  onClick={() => onSelectDiscipline?.(discipline.id)}
-                  aria-pressed={active}
-                  className={`text-xs transition-colors sm:text-sm ${
-                    active
-                      ? "font-medium text-[#F04E4E] underline decoration-[#F04E4E] decoration-2 underline-offset-8"
-                      : "text-[#A3A3A3] hover:text-white"
-                  }`}
-                >
-                  {discipline.shortName} ({count})
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Previous / Next Controls */}
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={selectPrev}
-            aria-label="Previous project"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#26262a] bg-[#09090b] text-[#A3A3A3] transition-colors hover:border-[#F04E4E] hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={selectNext}
-            aria-label="Next project"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#26262a] bg-[#09090b] text-[#A3A3A3] transition-colors hover:border-[#F04E4E] hover:text-white"
-          >
-            <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
+      <IndexPageHeader
+        eyebrow="02 · Showcase"
+        title="Projects"
+        activeIndex={activeIndex}
+        total={filtered.length}
+        filterLabel="Filter projects by discipline"
+        filters={filterOptions}
+        onSelectFilter={(id) => onSelectDiscipline?.(id as FilterValue)}
+        onPrev={selectPrev}
+        onNext={selectNext}
+        prevLabel="Previous project"
+        nextLabel="Next project"
+      />
 
       {/* Center Stage: Left Project List + Right Visual Spotlight */}
       <div className="grid flex-1 grid-cols-1 items-center gap-6 lg:min-h-0 lg:grid-cols-12 lg:gap-10">
@@ -198,12 +153,14 @@ function ProjectShowcaseView({
 
         {/* Active Project Visual Preview & Details */}
         <div
+          key={activeProject.slug}
           role="tabpanel"
           aria-label={activeProject.title}
-          className="order-1 grid grid-cols-1 items-center gap-6 md:grid-cols-12 lg:order-2 lg:col-span-8 xl:gap-8"
+          className="animate-panel-in order-1 grid grid-cols-1 items-center gap-6 md:grid-cols-12 lg:order-2 lg:col-span-8 xl:gap-8"
         >
           <Link
             href={`/projects/${activeProject.slug}`}
+            transitionTypes={["nav-forward"]}
             className="group relative block overflow-hidden rounded-xl border border-[#1e1e22] bg-[#0a0a0c] transition-colors hover:border-[#F04E4E]/60 md:col-span-7"
           >
             {activeProject.image ? (
@@ -258,13 +215,14 @@ function ProjectShowcaseView({
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <Link
                 href={`/projects/${activeProject.slug}`}
-                className="inline-flex items-stretch overflow-hidden rounded-lg bg-[#F04E4E] text-xs font-medium text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_24px_rgba(240,78,78,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F04E4E]"
+                transitionTypes={["nav-forward"]}
+                className="group inline-flex items-stretch overflow-hidden rounded-lg bg-[#F04E4E] text-xs font-medium text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_24px_rgba(240,78,78,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F04E4E]"
               >
                 <span className="flex items-center px-5 py-2.5">
                   Case Study
                 </span>
                 <span className="flex items-center justify-center bg-white/15 px-3">
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </span>
               </Link>
 

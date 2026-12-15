@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  ArrowLeft,
-  ArrowRight,
-  Award,
-  ExternalLink,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight, Award, ExternalLink, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -15,6 +9,7 @@ import {
   type CertificationItem,
   type DisciplineId,
 } from "@/data/profile";
+import { IndexPageHeader } from "./IndexPageHeader";
 
 type FilterValue = "all" | DisciplineId;
 
@@ -65,81 +60,36 @@ export function CertificatesClient({
 
   const activeDiscipline = DISCIPLINE_MAP[activeCert.discipline];
 
+  const filterOptions = [
+    {
+      id: "all",
+      label: "All",
+      count: items.length,
+      active: filter === "all",
+    },
+    ...availableDisciplines.map((d) => ({
+      id: d.id,
+      label: d.shortName,
+      count: items.filter((c) => c.discipline === d.id).length,
+      active: filter === d.id,
+    })),
+  ];
+
   return (
     <div className="flex flex-1 flex-col justify-between gap-5 lg:min-h-0 lg:gap-6">
-      {/* Top Bar: Heading + Discipline Filter */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[#18181b] pb-4 lg:flex-row lg:items-end">
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <h1 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl xl:text-[2.65rem]">
-              Verified <span className="text-[#F04E4E]">Certificates</span>
-            </h1>
-            <span className="font-mono text-xs text-[#737373]">
-              {String(activeIndex + 1).padStart(2, "0")} /{" "}
-              {String(filtered.length).padStart(2, "0")}
-            </span>
-          </div>
-
-          <div
-            role="group"
-            aria-label="Filter certificates by discipline"
-            className="flex flex-wrap items-center gap-x-5 gap-y-2"
-          >
-            <button
-              type="button"
-              onClick={() => setFilter("all")}
-              aria-pressed={filter === "all"}
-              className={`text-xs transition-colors sm:text-sm ${
-                filter === "all"
-                  ? "font-medium text-[#F04E4E] underline decoration-[#F04E4E] decoration-2 underline-offset-8"
-                  : "text-[#A3A3A3] hover:text-white"
-              }`}
-            >
-              All ({items.length})
-            </button>
-
-            {availableDisciplines.map((d) => {
-              const count = items.filter((c) => c.discipline === d.id).length;
-              const active = filter === d.id;
-              return (
-                <button
-                  key={d.id}
-                  type="button"
-                  onClick={() => setFilter(d.id)}
-                  aria-pressed={active}
-                  className={`text-xs transition-colors sm:text-sm ${
-                    active
-                      ? "font-medium text-[#F04E4E] underline decoration-[#F04E4E] decoration-2 underline-offset-8"
-                      : "text-[#A3A3A3] hover:text-white"
-                  }`}
-                >
-                  {d.shortName} ({count})
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Previous / Next Controls */}
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={selectPrev}
-            aria-label="Previous certificate"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#26262a] bg-[#09090b] text-[#A3A3A3] transition-colors hover:border-[#F04E4E] hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={selectNext}
-            aria-label="Next certificate"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#26262a] bg-[#09090b] text-[#A3A3A3] transition-colors hover:border-[#F04E4E] hover:text-white"
-          >
-            <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
+      <IndexPageHeader
+        eyebrow="03 · Credentials"
+        title="Certificates"
+        activeIndex={activeIndex}
+        total={filtered.length}
+        filterLabel="Filter certificates by discipline"
+        filters={filterOptions}
+        onSelectFilter={(id) => setFilter(id as FilterValue)}
+        onPrev={selectPrev}
+        onNext={selectNext}
+        prevLabel="Previous certificate"
+        nextLabel="Next certificate"
+      />
 
       {/* Center Stage: Left Credential List + Right Verification Card */}
       <div className="grid flex-1 grid-cols-1 items-center gap-6 lg:min-h-0 lg:grid-cols-12 lg:gap-10">
@@ -202,9 +152,10 @@ export function CertificatesClient({
 
         {/* Active Credential Verification Spotlight */}
         <div
+          key={activeCert.credentialId ?? activeCert.title}
           role="tabpanel"
           aria-label={activeCert.title}
-          className="order-1 rounded-2xl border border-[#1e1e22] bg-[#0a0a0c] p-6 sm:p-8 lg:order-2 lg:col-span-6"
+          className="animate-panel-in order-1 rounded-2xl border border-[#1e1e22] bg-[#0a0a0c] p-6 sm:p-8 lg:order-2 lg:col-span-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#18181b] pb-4">
             <div className="inline-flex items-center gap-2 font-mono text-xs text-[#F04E4E]">
@@ -263,6 +214,7 @@ export function CertificatesClient({
 
             <Link
               href={`/projects?discipline=${activeCert.discipline}`}
+              transitionTypes={["scroll-up"]}
               className="inline-flex items-center gap-1.5 border-b border-[#F04E4E] pb-0.5 text-xs font-medium text-[#F04E4E] transition-colors hover:border-white hover:text-white"
             >
               <span>Related Projects</span>

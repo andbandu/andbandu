@@ -41,7 +41,7 @@ export const SITE_PROFILE = {
   url: "https://andbandu.com",
   fullTitle: "Full Stack Software Engineer — Data, DevOps & Equity Research",
   roleTagline: "Full Stack Software Engineer",
-  location: "Sri Lanka",
+  location: "Kiribathgoda, SL",
   availability: "Available for full-stack roles and scalable product builds",
   email: "hi@andbandu.com",
   portrait: "/images/lakshitha-hero.jpg",
