@@ -59,6 +59,10 @@ function ProjectShowcaseView({
 
   const primary = DISCIPLINE_MAP[activeProject.primaryDiscipline];
 
+  const availableDisciplines = DISCIPLINES.filter((d) =>
+    projects.some((p) => p.disciplines.includes(d.id))
+  );
+
   const filterOptions = [
     {
       id: "all",
@@ -66,7 +70,7 @@ function ProjectShowcaseView({
       count: projects.length,
       active: activeDiscipline === "all",
     },
-    ...DISCIPLINES.map((discipline) => ({
+    ...availableDisciplines.map((discipline) => ({
       id: discipline.id,
       label: discipline.shortName,
       count: projects.filter((p) => p.disciplines.includes(discipline.id))
@@ -250,9 +254,15 @@ function ProjectShowcaseWithSearchParams({ projects }: { projects: Project[] }) 
   const router = useRouter();
   const paramDiscipline = searchParams.get("discipline");
 
-  const activeDiscipline: FilterValue = isValidDiscipline(paramDiscipline)
+  const rawDiscipline: FilterValue = isValidDiscipline(paramDiscipline)
     ? paramDiscipline
     : "all";
+
+  const activeDiscipline: FilterValue =
+    rawDiscipline === "all" ||
+    projects.some((p) => p.disciplines.includes(rawDiscipline))
+      ? rawDiscipline
+      : "all";
 
   function handleDisciplineChange(next: FilterValue) {
     const params = new URLSearchParams(searchParams.toString());

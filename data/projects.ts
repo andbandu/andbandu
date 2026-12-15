@@ -43,379 +43,275 @@ export interface Project {
 }
 
 /**
- * Project catalog for andbandu.com.
- * Add a new object to `PROJECTS` to publish a new project on `/`, `/projects`,
- * `/projects/[slug]`, dynamic OG images, and `/sitemap.xml`.
+ * Project catalog for andbandu.com based on personal project builds.
  */
 export const PROJECTS: Project[] = [
   {
-    slug: "edgar-lakehouse",
+    slug: "upview-pulse",
     code: "PRJ-01",
-    title: "SEC Filings & Fundamentals Lakehouse",
-    subtitle: "Point-in-time market & XBRL financial data pipeline backed by ClickHouse and FastAPI",
-    year: "2026",
-    updatedAt: "2026-11-18",
+    title: "Upview Pulse — B2B Client Feedback & Product Roadmap SaaS",
+    subtitle:
+      "Multi-tenant TypeScript monorepo built with Next.js App Router, Express, PostgreSQL, Prisma, Docker, and AWS EC2",
+    year: "2025",
+    updatedAt: "2026-11-01",
     status: "Production",
     featured: true,
-    primaryDiscipline: "data-engineering",
-    disciplines: ["data-engineering", "software-engineering", "equity-research"],
+    primaryDiscipline: "software-engineering",
+    disciplines: ["software-engineering", "devops"],
     summary:
-      "Ingests SEC XBRL filings and daily market prices into partitioned Parquet and ClickHouse tables, serving normalized multi-year fundamentals through a typed FastAPI service.",
+      "Full-stack B2B SaaS platform in a TypeScript monorepo covering client feedback capture, internal triage, quarter-based roadmap planning, and release changelogs behind Nginx with HTTPS on AWS EC2.",
     problem:
-      "Fundamental screening scripts kept breaking on ticker changes, corporate restatements, and slow multi-year SQL joins across unindexed JSON dumps.",
+      "B2B product teams needed a unified, strictly isolated workspace to collect client requests, triage priorities internally, schedule quarterly roadmaps, and publish changelog releases without breaking tenant boundaries.",
     solution:
-      "Normalized ingestion around permanent CIK identifiers with bitemporal timestamps (period_end and filed_at), staged raw archives in Parquet, and exposed pre-aggregated TTM endpoints via FastAPI + Redis.",
+      "Engineered a Next.js App Router + Express TypeScript monorepo backed by PostgreSQL and Prisma, fronted by a Next.js BFF proxy using HMAC-SHA256 signed HTTP-only session cookies and role-based access control.",
     image: {
-      src: "/projects/edgar-lakehouse.jpg",
-      alt: "SEC Filings & Fundamentals Lakehouse UI showing EDGAR to ClickHouse data pipeline and normalized financial fundamentals table",
+      src: "/projects/upview-pulse.jpg",
+      alt: "Upview Pulse dark mode interface displaying Client Feedback Triage board, Quarterly Roadmap columns, and Release Changelog Feed",
     },
-    impactMetric: { label: "Query p95", value: "42 ms" },
+    impactMetric: { label: "Security", value: "HMAC + RBAC" },
     metrics: [
-      { label: "Query p95", value: "42 ms" },
-      { label: "Daily Rows", value: "18M+" },
-      { label: "dbt Tests", value: "140+" },
-      { label: "History Depth", value: "10+ yrs" },
+      { label: "Frontend", value: "Next.js BFF" },
+      { label: "Backend", value: "Express + Prisma" },
+      { label: "Testing", value: "Vitest + Supertest" },
+      { label: "Hosting", value: "Docker · AWS EC2" },
     ],
-    stack: ["Python", "ClickHouse", "dbt", "DuckDB", "Kafka", "FastAPI", "PostgreSQL"],
+    stack: [
+      "Next.js",
+      "Express",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Docker",
+      "AWS EC2",
+      "Nginx",
+      "Vitest",
+    ],
     architecture: [
       {
-        stage: "01 Ingest",
-        component: "Async EDGAR & Price Workers",
-        detail: "Rate-limited fetchers validate XBRL payloads with Pydantic and write immutable Parquet partitions.",
+        stage: "01 Gateway",
+        component: "Next.js App Router BFF Proxy",
+        detail:
+          "Authenticates requests using HMAC-SHA256 signed HTTP-only session cookies before forwarding to backend APIs.",
       },
       {
-        stage: "02 Store",
-        component: "ClickHouse ReplacingMergeTree",
-        detail: "Deduplicates amended filings cleanly while preserving full restatement history.",
+        stage: "02 Core API",
+        component: "Express & Prisma Service",
+        detail:
+          "Enforces strict multi-tenant organization isolation, role-based access control, and request lifecycle transitions.",
+      },
+      {
+        stage: "03 Data",
+        component: "PostgreSQL Relational Schema",
+        detail:
+          "Models client feedback, internal triage states, quarterly roadmaps, and transactional release publishing.",
+      },
+      {
+        stage: "04 Deploy",
+        component: "Multi-Stage Docker & Nginx",
+        detail:
+          "Verified with Vitest and Supertest coverage and deployed behind Nginx with HTTPS on AWS EC2.",
+      },
+    ],
+    engineeringDecisions: [
+      "Implemented transactional release publishing so publishing a changelog release atomically resolves linked client feedback requests.",
+      "Used a Next.js BFF proxy with HMAC-SHA256 signed HTTP-only cookies to enforce strict multi-tenant isolation and RBAC boundaries.",
+      "Added automated Vitest and Supertest integration coverage across lifecycle state machines before containerized deployment.",
+    ],
+    outcomes: [
+      "Delivered unified workflows across client feedback capture, internal triage, quarter-based roadmaps, and release changelogs.",
+      "Deployed the full stack via multi-stage Docker builds behind Nginx with HTTPS on AWS EC2.",
+    ],
+    links: {
+      repository: "https://github.com/andbandu",
+    },
+  },
+  {
+    slug: "resha",
+    code: "PRJ-02",
+    title: "Resha — Full-Stack Online Clothing Store & Admin Platform",
+    subtitle:
+      "E-commerce storefront and role-protected admin dashboard powered by Next.js, Django, Docker, Amazon S3, and AWS Lightsail",
+    year: "2025",
+    updatedAt: "2026-09-15",
+    status: "Production",
+    featured: true,
+    primaryDiscipline: "software-engineering",
+    disciplines: ["software-engineering", "devops"],
+    summary:
+      "Full-stack e-commerce platform combining a responsive Next.js customer storefront with Django REST APIs, an admin dashboard for catalog, order, and inventory management, S3 media storage, and Docker deployment on AWS Lightsail.",
+    problem:
+      "Needed an integrated apparel storefront and operations backend where product filtering, cart/checkout flows, stock management, and product imagery stayed synchronized in production.",
+    solution:
+      "Built RESTful APIs in Django paired with a responsive Next.js storefront, role-protected administrative controls, Amazon S3 media asset storage, and containerized deployment on AWS Lightsail.",
+    image: {
+      src: "/projects/resha-store.jpg",
+      alt: "Resha full-stack clothing storefront paired with admin inventory, order table, and Django S3 status UI",
+    },
+    impactMetric: { label: "Stack", value: "Next.js · Django" },
+    metrics: [
+      { label: "Storefront", value: "Next.js" },
+      { label: "Backend API", value: "Django REST" },
+      { label: "Media Store", value: "Amazon S3" },
+      { label: "Deploy", value: "AWS Lightsail" },
+    ],
+    stack: ["Next.js", "Django", "Python", "Docker", "AWS Lightsail", "Amazon S3"],
+    architecture: [
+      {
+        stage: "01 Storefront",
+        component: "Next.js Responsive UI",
+        detail:
+          "Delivers product filtering, collection browsing, and complete customer cart and checkout workflows.",
+      },
+      {
+        stage: "02 API",
+        component: "Django REST Backend",
+        detail:
+          "Exposes endpoints for catalog listings, customer orders, stock updates, and role-protected admin operations.",
+      },
+      {
+        stage: "03 Media",
+        component: "Amazon S3 Asset Storage",
+        detail:
+          "Stores and serves garment product photography and storefront assets outside application containers.",
+      },
+      {
+        stage: "04 Hosting",
+        component: "Docker on AWS Lightsail",
+        detail:
+          "Packages frontend and Django services in Docker containers for reproducible production runs.",
+      },
+    ],
+    engineeringDecisions: [
+      "Separated Django REST backend and Next.js frontend cleanly behind role-protected administrative controls.",
+      "Offloaded product media storage to Amazon S3 to keep containerized deployments lightweight on AWS Lightsail.",
+    ],
+    outcomes: [
+      "Unified customer shopping workflows with internal catalog, order, and inventory management inside one platform.",
+      "Shipped the containerized stack to AWS Lightsail using Docker and Amazon S3.",
+    ],
+    links: {
+      repository: "https://github.com/andbandu",
+    },
+  },
+  {
+    slug: "horizon-attendance",
+    code: "PRJ-03",
+    title: "Attendance & Field-Tracking Mobile App — Horizon Electrical PLC",
+    subtitle:
+      "Custom React Native mobile application with Firebase and Cloud Firestore real-time shift verification",
+    year: "2024",
+    updatedAt: "2026-06-10",
+    status: "Production",
+    featured: true,
+    primaryDiscipline: "software-engineering",
+    disciplines: ["software-engineering", "data-engineering", "data-analytics"],
+    summary:
+      "Custom React Native mobile application built for Horizon Electrical PLC to digitize employee attendance and field-duty tracking, backed by real-time Cloud Firestore schemas for location timestamps, site check-ins, and shift durations.",
+    problem:
+      "Manual paper attendance logs made it slow and error-prone for HR to verify office shifts alongside external electrical site visits.",
+    solution:
+      "Built a React Native mobile client connected to Firebase and Cloud Firestore with real-time NoSQL schemas capturing location timestamps, site check-ins, and calculated shift durations.",
+    image: {
+      src: "/projects/horizon-attendance.jpg",
+      alt: "Horizon Attendance React Native mobile UI displaying GPS field duty verification, shift duration timer, and Cloud Firestore HR operations feed",
+    },
+    impactMetric: { label: "Database", value: "Cloud Firestore" },
+    metrics: [
+      { label: "Mobile App", value: "React Native" },
+      { label: "Data Store", value: "Cloud Firestore" },
+      { label: "Platform", value: "Firebase" },
+      { label: "Client", value: "Horizon Elec." },
+    ],
+    stack: ["React Native", "Firebase", "Cloud Firestore", "TypeScript", "NoSQL"],
+    architecture: [
+      {
+        stage: "01 Mobile",
+        component: "React Native Field Client",
+        detail:
+          "Supports digital attendance check-ins and field-duty verification for both office shifts and external site visits.",
+      },
+      {
+        stage: "02 Sync",
+        component: "Firebase Services",
+        detail:
+          "Synchronizes live attendance activity and mobile session state directly with backend cloud storage.",
       },
       {
         stage: "03 Model",
-        component: "dbt TTM & Ratio Layer",
-        detail: "Computes point-in-time trailing twelve-month margins, ROIC, and split-adjusted shares.",
-      },
-      {
-        stage: "04 Serve",
-        component: "FastAPI + Redis Cache",
-        detail: "Provides sub-50ms screening and financial statement endpoints for valuation tools.",
+        component: "Real-Time NoSQL Schemas",
+        detail:
+          "Structures Cloud Firestore records around location timestamps, site check-ins, and shift duration telemetry.",
       },
     ],
     engineeringDecisions: [
-      "Stored both reporting period and filing timestamp so historical screens never leak future restatements.",
-      "Kept raw filings immutable on disk so schema fixes only require re-running deterministic transforms.",
-      "Rejected malformed records at the ingestion boundary rather than silently coercing numbers.",
+      "Modeled Cloud Firestore collections around timestamped site check-ins and shift durations so HR gets immediate operational visibility.",
+      "Designed a unified mobile workflow handling both fixed office shifts and external field-site visits.",
     ],
     outcomes: [
-      "Cut multi-factor universe screen execution from ~14 minutes to under 1.2 seconds.",
-      "Eliminated manual ticker-mapping fixes across mergers and share-class splits.",
+      "Replaced manual paper attendance logs with verifiable digital records across office and field staff.",
+      "Gave HR immediate real-time visibility into field operations and shift durations.",
     ],
     links: {
       repository: "https://github.com/andbandu",
     },
   },
   {
-    slug: "dcf-workbench",
-    code: "PRJ-02",
-    title: "Programmable DCF & Sensitivity Workbench",
-    subtitle: "TypeScript and Python valuation engine replacing fragile multi-tab spreadsheets",
-    year: "2026",
-    updatedAt: "2026-10-29",
-    status: "Active",
-    featured: true,
-    primaryDiscipline: "equity-research",
-    disciplines: ["equity-research", "software-engineering", "data-analytics"],
-    summary:
-      "A web-based valuation terminal with versioned 3-statement assumptions, WACC/terminal-growth sensitivity tables, Monte Carlo dispersion, and peer comps benchmarking.",
-    problem:
-      "Complex Excel valuation models become hard to diff over time, easy to break during scenario edits, and disconnected from peer operating multiples.",
-    solution:
-      "Moved financial math into a unit-tested TypeScript calculation module backed by PostgreSQL assumption snapshots, making bull/base/bear diffs immediate and auditable.",
-    image: {
-      src: "/projects/dcf-workbench.jpg",
-      alt: "Programmable DCF Workbench interface displaying discounted cash flow chart and WACC vs terminal growth sensitivity grid",
-    },
-    impactMetric: { label: "Calc Runtime", value: "< 18 ms" },
-    metrics: [
-      { label: "Calc Runtime", value: "< 18 ms" },
-      { label: "Simulations", value: "10k paths" },
-      { label: "Versioning", value: "Snapshot diffs" },
-      { label: "Coverage", value: "DCF + Comps" },
-    ],
-    stack: ["TypeScript", "Next.js", "Python", "PostgreSQL", "Tailwind CSS"],
-    architecture: [
-      {
-        stage: "01 Normalize",
-        component: "GAAP Statement Mapper",
-        detail: "Maps raw filings into invested capital, NOPAT, working capital deltas, and free cash flow.",
-      },
-      {
-        stage: "02 Value",
-        component: "Typed DCF & Monte Carlo Core",
-        detail: "Runs explicit forecast periods and terminal-value grids in a zero-dependency math module.",
-      },
-      {
-        stage: "03 Compare",
-        component: "Peer Multiple Matrix",
-        detail: "Aligns EV/EBIT, FCF yield, and ROIC spreads across sector competitors.",
-      },
-      {
-        stage: "04 Review",
-        component: "Audit Diff View",
-        detail: "Compares current thesis assumptions against prior quarterly snapshots.",
-      },
-    ],
-    engineeringDecisions: [
-      "Verified every discounted cash flow formula against reference Excel sheets via automated unit tests.",
-      "Saved thesis updates as immutable snapshots so assumption drift is clear during post-mortems.",
-    ],
-    outcomes: [
-      "Reduced initial company tear-sheet and sensitivity grid setup from hours to minutes.",
-      "Made downside and upside implied IRR assumptions immediately inspectable.",
-    ],
-    links: {
-      repository: "https://github.com/andbandu",
-    },
-  },
-  {
-    slug: "kube-gitops-kit",
-    code: "PRJ-03",
-    title: "Terraform & Kubernetes GitOps Stack",
-    subtitle: "Declarative multi-environment infrastructure with metric-gated canary rollouts",
-    year: "2025",
-    updatedAt: "2026-08-12",
-    status: "Production",
-    featured: true,
-    primaryDiscipline: "devops",
-    disciplines: ["devops", "software-engineering"],
-    summary:
-      "Reusable Terraform modules and Kubernetes delivery pipelines featuring distroless container builds, OpenTelemetry instrumentation, and automated canary rollbacks.",
-    problem:
-      "Staging and production drifted apart over time, deployments relied on manual checks, and oversized static node groups inflated monthly cloud bills.",
-    solution:
-      "Codified networking, cluster state, secrets, and observability in versioned Terraform modules paired with GitHub Actions PR plans and SLO-backed traffic shifting.",
-    image: {
-      src: "/projects/kube-gitops-kit.jpg",
-      alt: "Terraform and Kubernetes GitOps control plane showing canary rollout steps, Terraform plan summary, and service latency chart",
-    },
-    impactMetric: { label: "Cloud Spend", value: "-42%" },
-    metrics: [
-      { label: "Cloud Spend", value: "-42%" },
-      { label: "Rollback Time", value: "< 60 s" },
-      { label: "Image Size", value: "-74%" },
-      { label: "Uptime Target", value: "99.98%" },
-    ],
-    stack: ["Terraform", "Kubernetes", "Docker", "GitHub Actions", "AWS", "OpenTelemetry"],
-    architecture: [
-      {
-        stage: "01 Provision",
-        component: "Modular Terraform Stacks",
-        detail: "Isolated state per environment with automated drift checks on pull requests.",
-      },
-      {
-        stage: "02 Build",
-        component: "Distroless CI Pipeline",
-        detail: "Multi-stage container builds with SBOM generation and CVE gatekeeping.",
-      },
-      {
-        stage: "03 Rollout",
-        component: "Canary Traffic Shifting",
-        detail: "Gradual traffic split polling p99 latency and 5xx error budgets before promotion.",
-      },
-      {
-        stage: "04 Observe",
-        component: "OTel + Grafana Stack",
-        detail: "Unified request traces, structured logs, and saturation alerts.",
-      },
-    ],
-    engineeringDecisions: [
-      "Switched to multi-stage distroless images to shrink image size by 74% and cut CVE surface.",
-      "Tied canary promotion directly to error-budget burn instead of fixed sleep timers.",
-    ],
-    outcomes: [
-      "Lowered monthly AWS compute expenditure by 42% using autoscaling and spot worker pools.",
-      "Removed manual deployment runbooks across staging and production.",
-    ],
-    links: {
-      repository: "https://github.com/andbandu",
-    },
-  },
-  {
-    slug: "event-ingest-go",
+    slug: "blocks-lk",
     code: "PRJ-04",
-    title: "Bounded Go Webhook & Event Ingestor",
-    subtitle: "High-concurrency ingestion gateway with explicit backpressure and dead-letter replay",
-    year: "2025",
-    updatedAt: "2026-06-20",
-    status: "Open Source",
+    title: "Blocks.lk — Sri Lanka Cryptocurrency News & Media Platform",
+    subtitle:
+      "Ghost CMS & Handlebars editorial publication optimized for search discoverability and mobile reading",
+    year: "2024",
+    updatedAt: "2026-03-20",
+    status: "Production",
     featured: true,
     primaryDiscipline: "software-engineering",
-    disciplines: ["software-engineering", "data-engineering", "devops"],
+    disciplines: ["software-engineering"],
     summary:
-      "A low-footprint Go service that validates incoming webhook bursts, micro-batches events into Kafka, enforces per-tenant quotas via Redis, and isolates poison payloads.",
+      "Cryptocurrency news and educational publication built for Sri Lankan readers using Ghost CMS, custom Handlebars templates, category taxonomy, newsletter subscriptions, and structured SEO metadata.",
     problem:
-      "Traffic spikes from client integrations saturated synchronous application workers, exhausting PostgreSQL connections and dropping events.",
+      "Local readers lacked a fast, mobile-friendly digital publication organizing cryptocurrency news and educational guides with structured categorization and newsletter distribution.",
     solution:
-      "Built a bounded worker-pool gateway in Go with HMAC verification, ring-buffered batching, explicit 429 backpressure, and dead-letter replay queues.",
+      "Designed and deployed a custom Ghost CMS theme with Handlebars and JavaScript, implementing category tagging, newsletter subscription flows, structured metadata, and responsive performance optimizations.",
     image: {
-      src: "/projects/event-ingest-go.jpg",
-      alt: "Go webhook ingestor monitor showing throughput logs alongside Kafka queue p99 latency histogram",
+      src: "/projects/blocks-lk.jpg",
+      alt: "Blocks.lk Sri Lanka crypto news publication dark UI showing editorial article grid, category tags, and newsletter signup",
     },
-    impactMetric: { label: "Peak Load", value: "45k req/s" },
+    impactMetric: { label: "Engine", value: "Ghost CMS" },
     metrics: [
-      { label: "Peak Load", value: "45k req/s" },
-      { label: "Ingest p99", value: "11 ms" },
-      { label: "RSS Memory", value: "< 180 MB" },
-      { label: "Dropped Events", value: "0" },
+      { label: "Platform", value: "Ghost CMS" },
+      { label: "Templating", value: "Handlebars" },
+      { label: "Scripting", value: "JavaScript" },
+      { label: "Growth", value: "Technical SEO" },
     ],
-    stack: ["Go", "Kafka", "Redis", "PostgreSQL", "Docker", "Prometheus", "gRPC"],
+    stack: ["Ghost CMS", "Handlebars", "JavaScript", "Technical SEO", "HTML/CSS"],
     architecture: [
       {
-        stage: "01 Edge",
-        component: "Go HTTP/gRPC Handler",
-        detail: "Verifies signatures, checks token-bucket limits, and returns fast 202 acknowledgments.",
+        stage: "01 Publish",
+        component: "Ghost CMS Core",
+        detail:
+          "Powers editorial publishing, category taxonomy tagging, and native newsletter subscription workflows.",
       },
       {
-        stage: "02 Buffer",
-        component: "Bounded Worker Pool",
-        detail: "Batches events by count or flush interval with clean SIGTERM draining.",
+        stage: "02 Theme",
+        component: "Custom Handlebars Templates",
+        detail:
+          "Implements responsive reading layouts and tailored category hubs across desktop and mobile viewports.",
       },
       {
-        stage: "03 Dispatch",
-        component: "Partitioned Kafka Producer",
-        detail: "Maintains per-tenant ordering while spreading partition load.",
-      },
-      {
-        stage: "04 Recover",
-        component: "Dead-Letter Worker",
-        detail: "Records malformed payloads with failure metadata for deterministic replay.",
+        stage: "03 Discover",
+        component: "Structured SEO Metadata",
+        detail:
+          "Optimizes page performance and metadata structure for stronger organic search discoverability.",
       },
     ],
     engineeringDecisions: [
-      "Selected Go for predictable tail latency and minimal memory overhead during burst traffic.",
-      "Used bounded channels with HTTP 429 Retry-After instead of unbounded memory queues that risk OOM crashes.",
+      "Built custom Handlebars theme components over Ghost CMS to balance editorial reading speed with clean content categorization.",
+      "Embedded structured metadata and mobile-first responsive layouts directly into article and tag templates.",
     ],
     outcomes: [
-      "Handled 45,000 events/sec in load tests under 180 MB RSS memory.",
-      "Preserved zero event loss across simulated broker restarts.",
-    ],
-    links: {
-      repository: "https://github.com/andbandu",
-    },
-  },
-  {
-    slug: "cohort-metrics-dbt",
-    code: "PRJ-05",
-    title: "SaaS Retention & Unit Economics Layer",
-    subtitle: "Governed semantic metric store reconciling product telemetry with billing ledgers",
-    year: "2025",
-    updatedAt: "2026-04-03",
-    status: "Production",
-    featured: false,
-    primaryDiscipline: "data-analytics",
-    disciplines: ["data-analytics", "data-engineering", "software-engineering"],
-    summary:
-      "Unifies subscription billing events, usage telemetry, and acquisition spend into a single version-controlled dbt metric layer for net dollar retention and CAC payback analysis.",
-    problem:
-      "Product, growth, and finance teams pulled conflicting churn and payback numbers from separate ad-hoc SQL queries.",
-    solution:
-      "Consolidated metric definitions into tested dbt models feeding a clean Next.js cohort dashboard with segment filters and daily ledger reconciliation.",
-    image: {
-      src: "/projects/cohort-metrics-dbt.jpg",
-      alt: "SaaS Retention and Unit Economics dashboard showing monthly retention cohort matrix and LTV/CAC payback curve",
-    },
-    impactMetric: { label: "Metrics Governed", value: "38 KPIs" },
-    metrics: [
-      { label: "Governed KPIs", value: "38" },
-      { label: "Prep Time", value: "-80%" },
-      { label: "Ledger Diff", value: "< 0.01%" },
-      { label: "Granularity", value: "Daily" },
-    ],
-    stack: ["SQL", "dbt", "Python", "Polars", "Next.js", "PostgreSQL", "TypeScript"],
-    architecture: [
-      {
-        stage: "01 Sync",
-        component: "Billing & Usage Extractors",
-        detail: "Standardizes invoices, seat upgrades, refunds, and channel spend.",
-      },
-      {
-        stage: "02 Define",
-        component: "Canonical Metric Layer",
-        detail: "Version-controls exact NRR, GRR, gross margin, and CAC payback formulas.",
-      },
-      {
-        stage: "03 Aggregate",
-        component: "Polars Cohort Matrices",
-        detail: "Computes longitudinal retention curves and expansion cohorts rapidly.",
-      },
-      {
-        stage: "04 Present",
-        component: "Internal Metrics Portal",
-        detail: "Filterable cohort heatmaps and exportable board summaries.",
-      },
-    ],
-    engineeringDecisions: [
-      "Required code review and dbt test coverage before modifying revenue or churn SQL definitions.",
-      "Pre-computed nightly cohort tables while retaining drill-down keys for auditability.",
-    ],
-    outcomes: [
-      "Ended weekly cross-team metric discrepancies between engineering and finance.",
-      "Highlighted onboarding drop-off cohorts that guided a 9% lift in 90-day retention.",
-    ],
-    links: {
-      repository: "https://github.com/andbandu",
-    },
-  },
-  {
-    slug: "accrual-screener",
-    code: "PRJ-06",
-    title: "Working-Capital & Filing Quality Monitor",
-    subtitle: "Containerized forensic accounting screener tracking receivables, accruals, and dilution",
-    year: "2024",
-    updatedAt: "2026-02-14",
-    status: "Active",
-    featured: false,
-    primaryDiscipline: "equity-research",
-    disciplines: ["equity-research", "data-analytics", "devops"],
-    summary:
-      "Scheduled containerized worker that scores quarterly filings across 24 balance-sheet and cash-conversion ratios to surface early earnings-quality divergence.",
-    problem:
-      "Reviewing 10-Q footnotes across a broad equity watchlist by hand makes it easy to miss subtle DSO creep or stock-based compensation acceleration.",
-    solution:
-      "Automated XBRL fact extraction and transparent ratio scoring in Polars inside a Dockerized scheduled job, emitting concise line-item change digests.",
-    image: {
-      src: "/projects/accrual-screener.jpg",
-      alt: "Working-capital and filing quality monitor showing equity research watchlist and cash conversion chart",
-    },
-    impactMetric: { label: "Watchlist", value: "150+ firms" },
-    metrics: [
-      { label: "Watchlist", value: "150+ firms" },
-      { label: "Signals", value: "24 ratios" },
-      { label: "Turnaround", value: "< 5 min" },
-      { label: "Runtime", value: "Scheduled job" },
-    ],
-    stack: ["Python", "Polars", "Docker", "PostgreSQL", "GitHub Actions"],
-    architecture: [
-      {
-        stage: "01 Watch",
-        component: "Filing Feed Poller",
-        detail: "Detects newly published quarterly reports and pulls structured financial facts.",
-      },
-      {
-        stage: "02 Score",
-        component: "Accounting Ratio Engine",
-        detail: "Tracks cash conversion, DSO expansion, capex-to-D&A gap, and share dilution.",
-      },
-      {
-        stage: "03 Alert",
-        component: "Digest Generator",
-        detail: "Outputs ranked watchlist deltas linking directly to source filing lines.",
-      },
-    ],
-    engineeringDecisions: [
-      "Used transparent, deterministic accounting ratios rather than opaque ML scores so every flag can be verified against the 10-Q.",
-      "Packaged as a reproducible container executed on scheduled workflows.",
-    ],
-    outcomes: [
-      "Reduced manual earnings-season triage time across covered software and industrial names.",
+      "Launched a dedicated Sri Lankan cryptocurrency news and educational publication with integrated newsletter workflows.",
+      "Improved search discoverability and mobile reading experience through theme performance optimization.",
     ],
     links: {
       repository: "https://github.com/andbandu",

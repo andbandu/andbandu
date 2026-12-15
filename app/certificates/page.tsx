@@ -38,7 +38,7 @@ export default function CertificatesPage() {
           "@type": "EducationalOccupationalCredential",
           name: cert.title,
           credentialCategory: DISCIPLINE_MAP[cert.discipline].name,
-          url: cert.verifyUrl,
+          ...(cert.verifyUrl ? { url: cert.verifyUrl } : {}),
           recognizedBy: {
             "@type": "Organization",
             name: cert.issuer,

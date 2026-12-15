@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowRight, Award, ExternalLink, ShieldCheck } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 import {
   DISCIPLINES,
@@ -195,8 +194,8 @@ export function CertificatesClient({
             </div>
           </dl>
 
-          <div className="mt-6 flex flex-wrap items-center gap-5">
-            {activeCert.verifyUrl && (
+          {activeCert.verifyUrl && (
+            <div className="mt-6 flex flex-wrap items-center gap-5">
               <a
                 href={activeCert.verifyUrl}
                 target="_blank"
@@ -210,17 +209,8 @@ export function CertificatesClient({
                   <ExternalLink className="h-3.5 w-3.5" />
                 </span>
               </a>
-            )}
-
-            <Link
-              href={`/projects?discipline=${activeCert.discipline}`}
-              transitionTypes={["scroll-up"]}
-              className="inline-flex items-center gap-1.5 border-b border-[#F04E4E] pb-0.5 text-xs font-medium text-[#F04E4E] transition-colors hover:border-white hover:text-white"
-            >
-              <span>Related Projects</span>
-              <ArrowRight className="h-3 w-3" />
-            </Link>
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
