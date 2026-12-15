@@ -1,14 +1,16 @@
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
-import { FloatingChatWidget } from "@/components/FloatingChatWidget";
+import { BottomBar } from "@/components/BottomBar";
+import { GeometricAccents } from "@/components/GeometricAccents";
 import { JsonLd } from "@/components/JsonLd";
 import { PortfolioHeader } from "@/components/PortfolioHeader";
-import { SiteFooter } from "@/components/SiteFooter";
+import { ProjectDetailTabs } from "@/components/ProjectDetailTabs";
 import { DISCIPLINE_MAP, SITE_PROFILE } from "@/data/profile";
 import { getProjectBySlug, PROJECTS } from "@/data/projects";
+import { PAGE_GUTTER_X } from "@/lib/layout";
 import {
   absoluteUrl,
   buildBreadcrumbJsonLd,
@@ -36,7 +38,12 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.summary,
-    keywords: [...project.stack, ...project.disciplines, SITE_PROFILE.name, "andbandu"],
+    keywords: [
+      ...project.stack,
+      ...project.disciplines,
+      SITE_PROFILE.name,
+      "andbandu",
+    ],
     alternates: {
       canonical: `/projects/${project.slug}`,
     },
@@ -70,7 +77,7 @@ export default async function ProjectDetailPage({
   const primary = DISCIPLINE_MAP[project.primaryDiscipline];
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#050505] text-white">
+    <div className="relative flex min-h-dvh w-full flex-col justify-between overflow-x-hidden bg-black text-white lg:h-dvh lg:overflow-hidden">
       <JsonLd data={buildProjectJsonLd(project)} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
@@ -82,214 +89,102 @@ export default async function ProjectDetailPage({
 
       <PortfolioHeader />
 
-      <main id="main-content" className="flex-1">
-        <article className="mx-auto max-w-7xl px-6 pt-12 pb-28 sm:px-10 lg:px-14">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-2 font-mono text-xs text-[#737373]"
-          >
-            <Link href="/" className="hover:text-white">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/projects" className="hover:text-white">
-              Projects
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="truncate text-[#A3A3A3]">{project.code}</span>
-          </nav>
+      <main
+        id="main-content"
+        className={`relative z-10 flex w-full flex-1 flex-col justify-between pt-2 pb-6 lg:min-h-0 lg:pt-0 lg:pb-8 ${PAGE_GUTTER_X}`}
+      >
+        <GeometricAccents compact />
 
-          <header className="mt-8 border-b border-[#1e1e22] pb-12">
-            <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#737373]">
+        <div className="grid flex-1 grid-cols-1 items-center gap-8 py-4 lg:min-h-0 lg:grid-cols-12 lg:gap-10 lg:py-0">
+          {/* Left Visual & Navigation Column */}
+          <div className="space-y-4 lg:col-span-6">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#737373]">
+              <Link href="/projects" className="hover:text-white">
+                Projects
+              </Link>
+              <span>/</span>
               <span className="text-[#F04E4E]">{primary.name}</span>
               <span>·</span>
               <span className="tabular-nums">{project.year}</span>
-              <span>·</span>
-              <span>{project.status}</span>
             </div>
 
-            <h1 className="mt-4 max-w-4xl font-serif text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl xl:text-[2.65rem]">
               {project.title}
             </h1>
-            <p className="mt-4 max-w-3xl text-lg leading-relaxed text-[#A3A3A3]">
-              {project.subtitle}
-            </p>
+
+            <p className="text-sm text-[#A3A3A3]">{project.subtitle}</p>
 
             {project.image && (
-              <div className="mt-10 overflow-hidden rounded-2xl border border-[#1e1e22] bg-[#0b0b0d]">
+              <div className="relative aspect-[16/10] w-full max-w-[600px] overflow-hidden rounded-xl border border-[#1e1e22] bg-[#0a0a0c]">
                 <Image
                   src={project.image.src}
                   alt={project.image.alt}
-                  width={1280}
-                  height={800}
-                  className="aspect-[16/10] w-full object-cover"
-                  priority
+                  fill
+                  preload
+                  quality={95}
+                  sizes="(max-width: 1024px) 100vw, 44vw"
+                  className="object-cover"
                 />
               </div>
             )}
-          </header>
 
-          <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-16">
-            <div className="space-y-12 lg:col-span-8">
-              <section className="space-y-3">
-                <h2 className="font-mono text-xs uppercase tracking-wider text-[#737373]">
-                  Context & Problem
-                </h2>
-                <p className="text-base leading-relaxed text-[#d4d4d4] sm:text-lg">
-                  {project.problem}
-                </p>
-              </section>
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <div className="flex items-center gap-4 text-xs">
+                {project.links.repository && (
+                  <a
+                    href={project.links.repository}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 border-b border-[#F04E4E] pb-0.5 font-medium text-[#F04E4E] hover:border-white hover:text-white"
+                  >
+                    <span>Source Code</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+                {project.links.live && (
+                  <a
+                    href={project.links.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[#22D3EE] hover:underline"
+                  >
+                    <span>Live Demo</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+              </div>
 
-              <section className="space-y-3">
-                <h2 className="font-mono text-xs uppercase tracking-wider text-[#737373]">
-                  Approach
-                </h2>
-                <p className="text-base leading-relaxed text-[#d4d4d4] sm:text-lg">
-                  {project.solution}
-                </p>
-              </section>
-
-              <ArchitectureDiagram nodes={project.architecture} />
-
-              <section className="space-y-4">
-                <h2 className="font-mono text-xs uppercase tracking-wider text-[#737373]">
-                  Engineering Decisions & Trade-offs
-                </h2>
-                <ul className="space-y-3 text-base leading-relaxed text-[#d4d4d4]">
-                  {project.engineeringDecisions.map((decision) => (
-                    <li key={decision} className="flex items-start gap-3">
-                      <span className="font-mono text-xs text-[#F04E4E]">—</span>
-                      <span>{decision}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section className="space-y-4">
-                <h2 className="font-mono text-xs uppercase tracking-wider text-[#737373]">
-                  Observed Results
-                </h2>
-                <ul className="space-y-3 text-base leading-relaxed text-[#d4d4d4]">
-                  {project.outcomes.map((outcome) => (
-                    <li key={outcome} className="flex items-start gap-3">
-                      <span className="font-mono text-xs text-[#22D3EE]">—</span>
-                      <span>{outcome}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              <div className="flex items-center gap-2">
+                {previousProject && (
+                  <Link
+                    href={`/projects/${previousProject.slug}`}
+                    aria-label={`Previous: ${previousProject.title}`}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#26262a] bg-[#0a0a0c] text-[#A3A3A3] hover:border-[#F04E4E] hover:text-white"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                  </Link>
+                )}
+                {nextProject && (
+                  <Link
+                    href={`/projects/${nextProject.slug}`}
+                    aria-label={`Next: ${nextProject.title}`}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#26262a] bg-[#0a0a0c] text-[#A3A3A3] hover:border-[#F04E4E] hover:text-white"
+                  >
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                )}
+              </div>
             </div>
-
-            <aside className="space-y-10 border-t border-[#1e1e22] pt-8 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#737373]">
-                  Key Figures
-                </p>
-                <dl className="mt-4 divide-y divide-[#1e1e22] border-y border-[#1e1e22]">
-                  {project.metrics.map((metric) => (
-                    <div
-                      key={metric.label}
-                      className="flex items-baseline justify-between py-3 text-sm"
-                    >
-                      <dt className="text-[#A3A3A3]">{metric.label}</dt>
-                      <dd className="font-mono font-medium tabular-nums text-[#22D3EE]">
-                        {metric.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#737373]">
-                  Disciplines
-                </p>
-                <ul className="mt-3 space-y-2 text-sm">
-                  {project.disciplines.map((disciplineId) => (
-                    <li key={disciplineId}>
-                      <Link
-                        href={`/projects?discipline=${disciplineId}`}
-                        className="text-[#d4d4d4] hover:text-[#F04E4E]"
-                      >
-                        {DISCIPLINE_MAP[disciplineId].name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#737373]">
-                  Stack
-                </p>
-                <p className="mt-3 font-mono text-xs leading-relaxed text-[#A3A3A3]">
-                  {project.stack.join(" · ")}
-                </p>
-              </div>
-
-              {(project.links.live || project.links.repository) && (
-                <div className="space-y-2.5 border-t border-[#1e1e22] pt-6 font-mono text-xs">
-                  {project.links.live && (
-                    <a
-                      href={project.links.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block text-[#F04E4E] hover:underline"
-                    >
-                      Live deployment ↗
-                    </a>
-                  )}
-                  {project.links.repository && (
-                    <a
-                      href={project.links.repository}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block text-[#A3A3A3] hover:text-white"
-                    >
-                      Source repository ↗
-                    </a>
-                  )}
-                </div>
-              )}
-            </aside>
           </div>
 
-          <nav
-            aria-label="Project navigation"
-            className="mt-20 grid gap-8 border-t border-[#1e1e22] pt-10 sm:grid-cols-2"
-          >
-            {previousProject ? (
-              <Link href={`/projects/${previousProject.slug}`} className="group">
-                <span className="font-mono text-xs text-[#737373]">
-                  ← Previous
-                </span>
-                <p className="mt-1.5 font-serif text-lg font-bold text-white group-hover:text-[#F04E4E]">
-                  {previousProject.title}
-                </p>
-              </Link>
-            ) : (
-              <div />
-            )}
+          {/* Right Interactive Tabs */}
+          <div className="lg:col-span-6">
+            <ProjectDetailTabs project={project} />
+          </div>
+        </div>
 
-            {nextProject && (
-              <Link
-                href={`/projects/${nextProject.slug}`}
-                className="group sm:text-right"
-              >
-                <span className="font-mono text-xs text-[#737373]">
-                  Next →
-                </span>
-                <p className="mt-1.5 font-serif text-lg font-bold text-white group-hover:text-[#F04E4E]">
-                  {nextProject.title}
-                </p>
-              </Link>
-            )}
-          </nav>
-        </article>
+        <BottomBar />
       </main>
-
-      <SiteFooter />
-      <FloatingChatWidget />
     </div>
   );
 }

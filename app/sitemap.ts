@@ -23,6 +23,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
+      url: absoluteUrl("/certificates"),
+      lastModified: "2026-12-15",
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
       url: absoluteUrl("/about"),
       lastModified: "2026-12-15",
       changeFrequency: "monthly",

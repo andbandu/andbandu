@@ -65,20 +65,22 @@ export function ContactBriefBuilder() {
   }
 
   return (
-    <div className="space-y-6 rounded-2xl border border-[#1e1e22] bg-[#0b0b0d] p-6 sm:p-8">
-      <div>
-        <h3 className="font-serif text-2xl font-bold text-white">
+    <div className="space-y-4 rounded-2xl border border-[#1e1e22] bg-[#0a0a0c] p-5 sm:p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="font-serif text-xl font-bold text-white sm:text-2xl">
           Send a note
-        </h3>
-        <p className="mt-1 text-sm text-[#A3A3A3]">
-          Prepares an email draft to {SITE_PROFILE.email} or copies the brief.
-        </p>
+        </h2>
+        <span className="font-mono text-[11px] text-[#737373]">
+          to {SITE_PROFILE.email}
+        </span>
       </div>
 
-      <div className="space-y-5">
+      <div className="space-y-3.5">
         <div>
-          <p className="font-mono text-xs text-[#737373]">Focus area</p>
-          <div className="mt-2.5 flex flex-wrap gap-2">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-[#737373]">
+            Focus area
+          </p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
             {DISCIPLINES.map((discipline) => {
               const active = selectedDisciplines.includes(discipline.id);
               return (
@@ -87,10 +89,10 @@ export function ContactBriefBuilder() {
                   type="button"
                   onClick={() => toggleDiscipline(discipline.id)}
                   aria-pressed={active}
-                  className={`rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors ${
+                  className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
                     active
                       ? "border-[#F04E4E] bg-[#F04E4E] text-white"
-                      : "border-[#26262a] bg-[#050505] text-[#A3A3A3] hover:border-[#404048] hover:text-white"
+                      : "border-[#26262a] bg-black text-[#A3A3A3] hover:border-[#404048] hover:text-white"
                   }`}
                 >
                   {discipline.shortName}
@@ -100,32 +102,31 @@ export function ContactBriefBuilder() {
           </div>
         </div>
 
-        <div>
-          <label
-            htmlFor="engagement-scope"
-            className="block font-mono text-xs text-[#737373]"
-          >
-            Topic
-          </label>
-          <select
-            id="engagement-scope"
-            value={scope}
-            onChange={(e) => setScope(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-[#26262a] bg-[#050505] px-3.5 py-2.5 text-sm text-white focus:border-[#F04E4E] focus:outline-none"
-          >
-            {ENGAGEMENT_SCOPES.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-3">
+          <div>
+            <label
+              htmlFor="engagement-scope"
+              className="block font-mono text-[11px] text-[#737373]"
+            >
+              Topic
+            </label>
+            <select
+              id="engagement-scope"
+              value={scope}
+              onChange={(e) => setScope(e.target.value)}
+              className="mt-1 w-full rounded-lg border border-[#26262a] bg-black px-3 py-2 text-xs text-white focus:border-[#F04E4E] focus:outline-none"
+            >
+              {ENGAGEMENT_SCOPES.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </div>
           <div>
             <label
               htmlFor="sender-name"
-              className="block font-mono text-xs text-[#737373]"
+              className="block font-mono text-[11px] text-[#737373]"
             >
               Name
             </label>
@@ -135,23 +136,23 @@ export function ContactBriefBuilder() {
               value={senderName}
               onChange={(e) => setSenderName(e.target.value)}
               placeholder="Your name"
-              className="mt-1.5 w-full rounded-xl border border-[#26262a] bg-[#050505] px-3.5 py-2.5 text-sm text-white placeholder:text-[#737373] focus:border-[#F04E4E] focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-[#26262a] bg-black px-3 py-2 text-xs text-white placeholder:text-[#737373] focus:border-[#F04E4E] focus:outline-none"
             />
           </div>
           <div>
             <label
               htmlFor="sender-org"
-              className="block font-mono text-xs text-[#737373]"
+              className="block font-mono text-[11px] text-[#737373]"
             >
-              Organization (optional)
+              Organization
             </label>
             <input
               id="sender-org"
               type="text"
               value={senderOrg}
               onChange={(e) => setSenderOrg(e.target.value)}
-              placeholder="Team or company"
-              className="mt-1.5 w-full rounded-xl border border-[#26262a] bg-[#050505] px-3.5 py-2.5 text-sm text-white placeholder:text-[#737373] focus:border-[#F04E4E] focus:outline-none"
+              placeholder="Optional"
+              className="mt-1 w-full rounded-lg border border-[#26262a] bg-black px-3 py-2 text-xs text-white placeholder:text-[#737373] focus:border-[#F04E4E] focus:outline-none"
             />
           </div>
         </div>
@@ -159,34 +160,36 @@ export function ContactBriefBuilder() {
         <div>
           <label
             htmlFor="brief-message"
-            className="block font-mono text-xs text-[#737373]"
+            className="block font-mono text-[11px] text-[#737373]"
           >
             Message
           </label>
           <textarea
             id="brief-message"
-            rows={4}
+            rows={3}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Share details on the web app, system architecture, or role..."
-            className="mt-1.5 w-full rounded-xl border border-[#26262a] bg-[#050505] px-3.5 py-2.5 text-sm text-white placeholder:text-[#737373] focus:border-[#F04E4E] focus:outline-none"
+            className="mt-1 w-full rounded-lg border border-[#26262a] bg-black px-3 py-2 text-xs text-white placeholder:text-[#737373] focus:border-[#F04E4E] focus:outline-none"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <a
             href={mailtoHref}
-            className="inline-flex items-center gap-3 rounded-full bg-[#F04E4E] py-1.5 pr-1.5 pl-5 text-sm font-medium text-white transition-all hover:scale-[1.02] hover:shadow-[0_0_24px_rgba(240,78,78,0.4)]"
+            className="inline-flex items-stretch overflow-hidden rounded-lg bg-[#F04E4E] text-xs font-medium text-white transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_24px_rgba(240,78,78,0.4)]"
           >
-            <span>Open Email Draft</span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/25">
-              <ArrowRight className="h-4 w-4" />
+            <span className="flex items-center px-5 py-2.5">
+              Open Email Draft
+            </span>
+            <span className="flex items-center justify-center bg-white/15 px-3">
+              <ArrowRight className="h-3.5 w-3.5" />
             </span>
           </a>
           <button
             type="button"
             onClick={copyBrief}
-            className="inline-flex items-center gap-2 rounded-full border border-[#26262a] bg-[#050505] px-4 py-2.5 font-mono text-xs text-[#d4d4d4] transition-colors hover:border-[#F04E4E] hover:text-white"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#26262a] bg-black px-4 py-2.5 font-mono text-xs text-[#d4d4d4] transition-colors hover:border-[#F04E4E] hover:text-white"
           >
             {copied ? (
               <>

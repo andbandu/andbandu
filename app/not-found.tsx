@@ -1,35 +1,50 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { BottomBar } from "@/components/BottomBar";
+import { GeometricAccents } from "@/components/GeometricAccents";
 import { PortfolioHeader } from "@/components/PortfolioHeader";
-import { SiteFooter } from "@/components/SiteFooter";
+import { PAGE_GUTTER_X } from "@/lib/layout";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#050505] text-white">
+    <div className="relative flex min-h-dvh w-full flex-col justify-between overflow-x-hidden bg-black text-white lg:h-dvh lg:overflow-hidden">
       <PortfolioHeader />
-      <main id="main-content" className="mx-auto flex max-w-3xl flex-1 flex-col justify-center px-6 py-24">
-        <p className="font-mono text-xs text-[#F04E4E]">404</p>
-        <h1 className="mt-2 font-serif text-4xl font-bold tracking-tight text-white">
-          Page not found
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#A3A3A3]">
-          This path does not exist or may have moved.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-6 text-sm">
-          <Link
-            href="/"
-            className="font-medium text-[#F04E4E] underline underline-offset-4 hover:text-white"
-          >
-            Return home
-          </Link>
-          <Link
-            href="/projects"
-            className="text-[#A3A3A3] hover:text-white"
-          >
-            Browse projects
-          </Link>
+
+      <main
+        id="main-content"
+        className={`relative z-10 flex w-full flex-1 flex-col justify-between pt-2 pb-6 lg:pt-0 lg:pb-8 ${PAGE_GUTTER_X}`}
+      >
+        <GeometricAccents compact />
+
+        <div className="flex flex-1 flex-col justify-center space-y-5">
+          <p className="font-mono text-xs text-[#F04E4E]">404</p>
+          <h1 className="font-serif text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            Page not <span className="text-[#F04E4E]">found</span>
+          </h1>
+          <p className="max-w-md text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+            This path does not exist or may have moved.
+          </p>
+          <div className="flex flex-wrap items-center gap-6 pt-2">
+            <Link
+              href="/"
+              className="inline-flex items-stretch overflow-hidden rounded-lg bg-[#F04E4E] text-xs font-medium text-white transition-all hover:scale-[1.03]"
+            >
+              <span className="flex items-center px-5 py-2.5">Return Home</span>
+              <span className="flex items-center justify-center bg-white/15 px-3">
+                <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+            <Link
+              href="/projects"
+              className="border-b border-[#F04E4E] pb-0.5 text-xs font-medium text-[#F04E4E] hover:border-white hover:text-white"
+            >
+              Browse Projects
+            </Link>
+          </div>
         </div>
+
+        <BottomBar />
       </main>
-      <SiteFooter />
     </div>
   );
 }

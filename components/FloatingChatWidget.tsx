@@ -104,7 +104,7 @@ export function FloatingChatWidget({
         <span className="relative inline-flex items-center justify-center text-white">
           <MessageSquare className="h-5 w-5 fill-white text-white xl:h-6 xl:w-6" />
           <span
-            className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#34D399] ring-2 ring-black"
+            className="absolute -top-0.5 right-0 h-2.5 w-2.5 rounded-full bg-[#34D399] ring-2 ring-black"
             aria-hidden="true"
           />
           <span

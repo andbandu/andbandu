@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { FloatingChatWidget } from "@/components/FloatingChatWidget";
+import { BottomBar } from "@/components/BottomBar";
+import { GeometricAccents } from "@/components/GeometricAccents";
 import { JsonLd } from "@/components/JsonLd";
 import { PortfolioHeader } from "@/components/PortfolioHeader";
 import { ProjectShowcaseClient } from "@/components/ProjectShowcaseClient";
-import { SiteFooter } from "@/components/SiteFooter";
 import { SITE_PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
+import { PAGE_GUTTER_X } from "@/lib/layout";
 import { absoluteUrl, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -23,22 +23,6 @@ export const metadata: Metadata = {
     url: absoluteUrl("/projects"),
   },
 };
-
-function ProjectsFallback() {
-  return (
-    <div className="space-y-8">
-      <div className="h-14 border-b border-[#1e1e22]" />
-      <div className="grid gap-12 md:grid-cols-2">
-        {[1, 2, 3, 4].map((idx) => (
-          <div
-            key={idx}
-            className="aspect-[16/10] animate-pulse rounded-xl border border-[#1e1e22] bg-[#0b0b0d]"
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export default function ProjectsPage() {
   const collectionJsonLd = {
@@ -64,7 +48,7 @@ export default function ProjectsPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#050505] text-white">
+    <div className="relative flex min-h-dvh w-full flex-col justify-between overflow-x-hidden bg-black text-white lg:h-dvh lg:overflow-hidden">
       <JsonLd data={collectionJsonLd} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
@@ -75,30 +59,17 @@ export default function ProjectsPage() {
 
       <PortfolioHeader />
 
-      <main id="main-content" className="flex-1">
-        <section className="mx-auto max-w-7xl px-6 pt-14 pb-28 sm:px-10 sm:pt-20 lg:px-14">
-          <div className="border-b border-[#1e1e22] pb-10">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#F04E4E]">
-              Portfolio · {PROJECTS.length} Projects
-            </p>
-            <h1 className="mt-3 font-serif text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              Projects
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#A3A3A3] sm:text-lg">
-              Scalable web platforms, analytical pipelines, cloud infrastructure, and equity valuation tools.
-            </p>
-          </div>
-
-          <div className="pt-10">
-            <Suspense fallback={<ProjectsFallback />}>
-              <ProjectShowcaseClient projects={PROJECTS} />
-            </Suspense>
-          </div>
-        </section>
+      <main
+        id="main-content"
+        className={`relative z-10 flex w-full flex-1 flex-col justify-between pt-2 pb-6 lg:min-h-0 lg:pt-0 lg:pb-8 ${PAGE_GUTTER_X}`}
+      >
+        <GeometricAccents
+          compact
+          className="lg:top-1 lg:right-44 xl:right-48 2xl:right-52"
+        />
+        <ProjectShowcaseClient projects={PROJECTS} />
+        <BottomBar />
       </main>
-
-      <SiteFooter />
-      <FloatingChatWidget />
     </div>
   );
 }

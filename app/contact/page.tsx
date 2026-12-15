@@ -1,10 +1,12 @@
+import { Download, Mail, MapPin } from "lucide-react";
 import type { Metadata } from "next";
+import { BottomBar } from "@/components/BottomBar";
 import { ContactBriefBuilder } from "@/components/ContactBriefBuilder";
-import { FloatingChatWidget } from "@/components/FloatingChatWidget";
+import { GeometricAccents } from "@/components/GeometricAccents";
 import { JsonLd } from "@/components/JsonLd";
 import { PortfolioHeader } from "@/components/PortfolioHeader";
-import { SiteFooter } from "@/components/SiteFooter";
 import { SITE_PROFILE } from "@/data/profile";
+import { PAGE_GUTTER_X } from "@/lib/layout";
 import { absoluteUrl, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -35,7 +37,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#050505] text-white">
+    <div className="relative flex min-h-dvh w-full flex-col justify-between overflow-x-hidden bg-black text-white lg:h-dvh lg:overflow-hidden">
       <JsonLd data={contactJsonLd} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
@@ -46,86 +48,74 @@ export default function ContactPage() {
 
       <PortfolioHeader />
 
-      <main id="main-content" className="flex-1">
-        <section className="mx-auto max-w-7xl px-6 pt-14 pb-28 sm:px-10 sm:pt-20 lg:px-14">
-          <div className="border-b border-[#1e1e22] pb-10">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#F04E4E]">
+      <main
+        id="main-content"
+        className={`relative z-10 flex w-full flex-1 flex-col justify-between pt-2 pb-6 lg:min-h-0 lg:pt-0 lg:pb-8 ${PAGE_GUTTER_X}`}
+      >
+        <GeometricAccents compact />
+
+        <div className="grid flex-1 grid-cols-1 items-center gap-10 py-4 lg:min-h-0 lg:grid-cols-12 lg:gap-12 lg:py-0">
+          <div className="space-y-5 lg:col-span-5">
+            <p className="text-xs font-medium tracking-wide text-[#F04E4E]">
               Contact · {SITE_PROFILE.domain}
             </p>
-            <h1 className="mt-3 font-serif text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              Get in touch
+            <h1 className="font-serif text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl">
+              Let&apos;s <span className="text-[#F04E4E]">Connect</span>
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#A3A3A3] sm:text-lg">
+            <p className="max-w-md text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
               {SITE_PROFILE.availability}.
             </p>
-          </div>
 
-          <div className="mt-14 grid gap-12 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-5">
-              <dl className="space-y-6 text-sm">
+            <dl className="space-y-4 pt-2 text-sm">
+              <div className="flex items-start gap-3">
+                <Mail className="mt-0.5 h-4 w-4 text-[#F04E4E]" />
                 <div>
                   <dt className="font-mono text-[11px] uppercase tracking-wider text-[#737373]">
                     Email
                   </dt>
-                  <dd className="mt-1.5">
+                  <dd className="mt-0.5">
                     <a
                       href={`mailto:${SITE_PROFILE.email}`}
-                      className="font-medium text-[#F04E4E] hover:underline"
+                      className="font-medium text-white hover:text-[#F04E4E]"
                     >
                       {SITE_PROFILE.email}
                     </a>
                   </dd>
                 </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 text-[#22D3EE]" />
                 <div>
                   <dt className="font-mono text-[11px] uppercase tracking-wider text-[#737373]">
                     Location
                   </dt>
-                  <dd className="mt-1.5 text-[#d4d4d4]">
+                  <dd className="mt-0.5 text-[#d4d4d4]">
                     {SITE_PROFILE.location}
                   </dd>
                 </div>
-                <div>
-                  <dt className="font-mono text-[11px] uppercase tracking-wider text-[#737373]">
-                    GitHub
-                  </dt>
-                  <dd className="mt-1.5">
-                    <a
-                      href={SITE_PROFILE.socials.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#A3A3A3] hover:text-white"
-                    >
-                      github.com/andbandu ↗
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-[11px] uppercase tracking-wider text-[#737373]">
-                    LinkedIn
-                  </dt>
-                  <dd className="mt-1.5">
-                    <a
-                      href={SITE_PROFILE.socials.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#A3A3A3] hover:text-white"
-                    >
-                      linkedin.com/in/lakshitha-sahabandu ↗
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-            </div>
+              </div>
+            </dl>
 
-            <div className="lg:col-span-7">
-              <ContactBriefBuilder />
+            <div className="pt-2">
+              <a
+                href={SITE_PROFILE.cvUrl}
+                download="Lakshitha_sahabandu_cv.pdf"
+                className="inline-flex items-center gap-2 border-b border-[#F04E4E] pb-1 text-xs font-medium text-[#F04E4E] transition-colors hover:border-white hover:text-white"
+              >
+                <span>Download CV</span>
+                <Download className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
-        </section>
-      </main>
 
-      <SiteFooter />
-      <FloatingChatWidget />
+          <div className="lg:col-span-7">
+            <ContactBriefBuilder />
+          </div>
+        </div>
+
+        <BottomBar />
+      </main>
     </div>
   );
 }

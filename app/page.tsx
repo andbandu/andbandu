@@ -2,17 +2,12 @@ import { ArrowRight, Download } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { FloatingChatWidget } from "@/components/FloatingChatWidget";
+import { BottomBar } from "@/components/BottomBar";
+import { GeometricAccents } from "@/components/GeometricAccents";
 import { JsonLd } from "@/components/JsonLd";
 import { PortfolioHeader } from "@/components/PortfolioHeader";
-import {
-  FacebookIcon,
-  GithubIcon,
-  InstagramIcon,
-  LinkedinIcon,
-  TwitterIcon,
-} from "@/components/SocialIcons";
 import { SITE_PROFILE } from "@/data/profile";
+import { PAGE_GUTTER_X } from "@/lib/layout";
 import { buildPersonJsonLd, buildWebsiteJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -29,22 +24,13 @@ export default function HomePage() {
       <JsonLd data={buildPersonJsonLd()} />
       <JsonLd data={buildWebsiteJsonLd()} />
 
-      <PortfolioHeader fullWidth />
+      <PortfolioHeader />
 
       <main
         id="main-content"
-        className="relative z-10 flex w-full flex-1 flex-col justify-between px-5 pt-2 pb-6 sm:px-8 md:px-12 lg:px-16 lg:pt-0 lg:pb-10 xl:px-20 2xl:px-24"
+        className={`relative z-10 flex w-full flex-1 flex-col justify-between pt-2 pb-6 lg:pt-0 lg:pb-10 ${PAGE_GUTTER_X}`}
       >
-        {/* Upper-Right Abstract Geometric Decorations */}
-        <div
-          className="pointer-events-none absolute top-4 right-12 z-20 hidden lg:top-6 lg:right-16 lg:block xl:top-8 xl:right-24 2xl:right-32"
-          aria-hidden="true"
-        >
-          <div className="relative h-14 w-14 rounded-full border-2 border-[#22D3EE] xl:h-16 xl:w-16 2xl:h-[72px] 2xl:w-[72px]">
-            <span className="absolute -top-2 -right-2 h-5 w-5 rounded-full border-2 border-[#F04E4E] xl:h-6 xl:w-6" />
-          </div>
-          <span className="mt-8 ml-20 block h-6 w-6 rounded-full bg-[#22D3EE] xl:mt-9 xl:ml-24 xl:h-7 xl:w-7" />
-        </div>
+        <GeometricAccents />
 
         {/* Center Chiaroscuro Portrait — Large Full-Screen Responsive Integration */}
         <div className="pointer-events-none relative mx-auto -mt-8 flex w-full max-w-[460px] justify-center sm:-mt-10 sm:max-w-[560px] md:max-w-[620px] lg:absolute lg:inset-x-0 lg:top-0 lg:bottom-0 lg:z-0 lg:mt-0 lg:max-w-none lg:items-end">
@@ -129,8 +115,8 @@ export default function HomePage() {
           <div className="hidden lg:col-span-3 lg:block xl:col-span-4" />
 
           {/* Right Column */}
-          <div className="lg:col-span-4 lg:flex lg:justify-end">
-            <div className="space-y-3.5 sm:space-y-4 lg:max-w-[330px] xl:max-w-[370px] 2xl:max-w-[420px]">
+          <div className="md:flex md:justify-end lg:col-span-4">
+            <div className="w-full space-y-3.5 sm:space-y-4 md:max-w-[290px] lg:max-w-[300px] xl:max-w-[330px] 2xl:max-w-[365px]">
               <p className="text-xs font-medium tracking-wide text-[#F04E4E] sm:text-sm xl:text-[15px]">
                 Expert on
               </p>
@@ -143,7 +129,7 @@ export default function HomePage() {
                 Software Engineer.
               </h2>
 
-              <p className="max-w-[320px] text-sm leading-relaxed text-[#A3A3A3] xl:max-w-[360px] xl:text-[15px] 2xl:max-w-[400px] 2xl:text-base">
+              <p className="text-sm leading-relaxed text-[#A3A3A3] xl:text-[15px] 2xl:text-base">
                 {SITE_PROFILE.heroBio}
               </p>
 
@@ -161,64 +147,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Bottom Bar: Left Socials + GitHub, Right Let's Chat */}
-        <div className="relative z-10 flex flex-wrap items-end justify-between gap-6 pt-6 lg:pt-0">
-          <div className="flex flex-wrap items-end gap-6 sm:gap-12 lg:gap-20 xl:gap-28">
-            <div
-              aria-label="Social links"
-              className="flex flex-row gap-4 text-[#A3A3A3] lg:flex-col lg:gap-3.5 xl:gap-4"
-            >
-              <a
-                href={SITE_PROFILE.socials.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="transition-colors hover:text-white"
-              >
-                <FacebookIcon className="h-[18px] w-[18px] xl:h-5 xl:w-5" />
-              </a>
-              <a
-                href={SITE_PROFILE.socials.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="transition-colors hover:text-white"
-              >
-                <InstagramIcon className="h-[18px] w-[18px] xl:h-5 xl:w-5" />
-              </a>
-              <a
-                href={SITE_PROFILE.socials.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Twitter"
-                className="transition-colors hover:text-white"
-              >
-                <TwitterIcon className="h-[18px] w-[18px] xl:h-5 xl:w-5" />
-              </a>
-              <a
-                href={SITE_PROFILE.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="transition-colors hover:text-white"
-              >
-                <LinkedinIcon className="h-[18px] w-[18px] xl:h-5 xl:w-5" />
-              </a>
-            </div>
-
-            <a
-              href={SITE_PROFILE.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 text-xs text-[#D4D4D4] transition-colors hover:text-white sm:text-sm xl:text-[15px]"
-            >
-              <GithubIcon className="h-5 w-5 text-white xl:h-6 xl:w-6" />
-              <span>github.com/andbandu</span>
-            </a>
-          </div>
-
-          <FloatingChatWidget inline />
-        </div>
+        <BottomBar verticalSocials />
       </main>
     </div>
   );
