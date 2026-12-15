@@ -1,0 +1,60 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2442 >>
+stream
+0.12 w 52 694 m 560 694 l S
+BT /F2 20 Tf 52 745 Td (LAKSHITHA SAHABANDU) Tj ET
+BT /F1 12 Tf 52 724 Td (Full Stack Software Engineer) Tj ET
+BT /F1 9.5 Tf 52 706 Td (Sri Lanka  |  hi@andbandu.com  |  https://andbandu.com  |  github.com/andbandu) Tj ET
+BT /F2 11 Tf 52 672 Td (PROFILE) Tj ET
+BT /F1 9.5 Tf 52 655 Td (Full stack software engineer building scalable web platforms, distributed APIs, and data-intensive systems.) Tj ET
+BT /F1 9.5 Tf 52 641 Td (Combines core software engineering with data engineering, analytics, DevOps automation, and equity research.) Tj ET
+BT /F2 11 Tf 52 608 Td (CORE DISCIPLINES & TOOLCHAIN) Tj ET
+BT /F1 9.5 Tf 52 591 Td (- Software Engineering \(Primary\): TypeScript, Next.js, React, Node.js, Python, Go, PostgreSQL, Redis) Tj ET
+BT /F1 9.5 Tf 52 576 Td (- Data Engineering: Apache Kafka, dbt, ClickHouse, DuckDB, Parquet, Idempotent ETL/ELT Pipelines) Tj ET
+BT /F1 9.5 Tf 52 561 Td (- Data Analytics: SQL, Polars, Pandas, NumPy, Cohort Retention, Unit Economics & Semantic Metrics) Tj ET
+BT /F1 9.5 Tf 52 546 Td (- DevOps & Cloud: Terraform, Kubernetes, Docker, GitHub Actions, AWS, OpenTelemetry, Canary Rollouts) Tj ET
+BT /F1 9.5 Tf 52 531 Td (- Equity Research: 3-Statement Modeling, DCF & Sensitivity Valuation, ROIC/FCF, SEC XBRL Analysis) Tj ET
+BT /F2 11 Tf 52 496 Td (SELECTED EXPERIENCE & PROJECTS) Tj ET
+BT /F2 10 Tf 52 478 Td (Senior Full Stack Software Engineer \(2023 - Present\)) Tj ET
+BT /F1 9.5 Tf 52 463 Td (- Built Next.js and Go/Python backend architectures, ClickHouse pipelines, and Terraform/Kubernetes GitOps.) Tj ET
+BT /F1 9.5 Tf 52 449 Td (- Developed SEC XBRL lakehouse ingestion and programmable DCF sensitivity modeling systems.) Tj ET
+BT /F2 10 Tf 52 425 Td (Software & Data Engineer \(2020 - 2023\)) Tj ET
+BT /F1 9.5 Tf 52 410 Td (- Delivered production web applications, governed dbt retention layers, and OpenTelemetry observability.) Tj ET
+BT /F2 11 Tf 52 375 Td (CERTIFICATIONS) Tj ET
+BT /F1 9.5 Tf 52 358 Td (- AWS Certified Solutions Architect - Associate \(Amazon Web Services, 2025\)) Tj ET
+BT /F1 9.5 Tf 52 343 Td (- Certified Kubernetes Administrator \(CKA\) \(CNCF, 2025\)) Tj ET
+BT /F1 9.5 Tf 52 328 Td (- dbt Analytics Engineering Certification \(dbt Labs, 2024\)) Tj ET
+BT /F1 9.5 Tf 52 313 Td (- Financial Modeling & Valuation Analyst \(FMVA\) \(CFI, 2024\)) Tj ET
+BT /F1 9.5 Tf 52 298 Td (- Google Data Analytics Professional Certificate \(Google, 2023\)) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002745 00000 n 
+0000002815 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2890
+%%EOF
