@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Hi there, I'm Lakshitha Sahabandu 👋
 
-## Getting Started
+I'm a Full Stack Software Engineer from Sri Lanka with 4+ years of experience building scalable web applications, backend services, and automated cloud workflows. Currently, I'm focused on clean API design, fault tolerance, secure software development, and pursuing my BSc (Hons) in Computer Science (AI & Data Science) at Goldsmiths, University of London.
 
-First, run the development server:
+🚀 Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Languages: Python, TypeScript, JavaScript (ES6+), SQL, PHP
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Frontend & Mobile: React, Next.js, Tailwind CSS, React Native, Flutter
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Backend: Django, FastAPI, Node.js, Express.js, REST APIs
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Databases: PostgreSQL, MySQL, Supabase, Neon, Cloud Firestore
 
-## Learn More
+DevOps & Cloud: Docker, AWS (EC2, S3, Lightsail, RDS), Linux, Git, CI/CD
 
-To learn more about Next.js, take a look at the following resources:
+🛠️ Featured Projects
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Upview Pulse — A multi-tenant B2B client feedback and product roadmap SaaS built with Next.js, Express, TypeScript, Prisma, and PostgreSQL, deployed with Docker on AWS EC2.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Resha — A full-stack e-commerce storefront and inventory admin platform powered by Next.js, Django, Docker, Amazon S3, and AWS Lightsail.
 
-## Deploy on Vercel
+Attendance & Field-Tracking App — A React Native & Firebase mobile app built for Horizon Electrical PLC to digitize employee check-ins and field-duty tracking.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Blocks.lk — A Sri Lankan cryptocurrency news and media platform built on Ghost CMS with custom themes and SEO optimization.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+📫 Connect with Me
+
+Website: andbandu.com
+
+Email: hi@andbandu.com
+
+LinkedIn: linkedin.com/in/andbandu
