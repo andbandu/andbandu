@@ -317,6 +317,216 @@ export const PROJECTS: Project[] = [
       repository: "https://github.com/andbandu",
     },
   },
+  {
+    slug: "haycarb-analysis",
+    code: "PRJ-05",
+    title: "Equity & Financial Statement Analysis — Haycarb PLC (CSE: HAYC)",
+    subtitle:
+      "Multi-year fundamental analysis using Horizontal, Vertical (Common-Size), Trend & 3-Step DuPont ROE decomposition",
+    year: "2025",
+    updatedAt: "2026-10-12",
+    status: "Active",
+    featured: true,
+    primaryDiscipline: "equity-research",
+    disciplines: ["equity-research", "data-analytics"],
+    summary:
+      "Multi-year fundamental analysis of Haycarb PLC's audited financial statements using Horizontal, Vertical (Common-Size), and Trend analysis, alongside liquidity, solvency, efficiency, and profitability ratios and a 3-step DuPont ROE decomposition.",
+    problem:
+      "Evaluating a manufacturing business across multiple reporting cycles requires separating headline revenue expansion from shifts in gross margin structure, asset utilization, and financial leverage.",
+    solution:
+      "Constructed Horizontal, Vertical (Common-Size), and multi-year Trend schedules from audited CSE: HAYC filings, pairing core liquidity/solvency/efficiency ratios with a 3-step DuPont decomposition of Return on Equity (ROE).",
+    image: {
+      src: "/projects/haycarb-analysis.jpg",
+      alt: "Haycarb PLC equity and financial statement analysis dashboard showing 3-step DuPont ROE decomposition, common-size income trends, and liquidity/solvency ratios",
+    },
+    impactMetric: { label: "Method", value: "3-Step DuPont" },
+    metrics: [
+      { label: "Security", value: "CSE: HAYC" },
+      { label: "Statements", value: "Common-Size" },
+      { label: "Framework", value: "3-Step DuPont" },
+      { label: "Scope", value: "ROE & Solvency" },
+    ],
+    stack: [
+      "Financial Modeling",
+      "Excel",
+      "Ratio Analysis",
+      "DuPont Analysis",
+      "Common-Size Statements",
+    ],
+    architecture: [
+      {
+        stage: "01 Restate",
+        component: "Audited Financial Statements",
+        detail:
+          "Normalized multi-year income statement, balance sheet, and cash-flow lines from Haycarb PLC's audited reports.",
+      },
+      {
+        stage: "02 Screen",
+        component: "Horizontal, Vertical & Trend",
+        detail:
+          "Measured year-over-year growth, common-size cost structure shifts, and margin resilience across periods.",
+      },
+      {
+        stage: "03 Decompose",
+        component: "3-Step DuPont ROE Bridge",
+        detail:
+          "Isolated Net Profit Margin, Asset Turnover, and Equity Multiplier drivers behind Return on Equity (ROE).",
+      },
+      {
+        stage: "04 Evaluate",
+        component: "Liquidity & Solvency Scorecard",
+        detail:
+          "Assessed liquidity, solvency, efficiency, and profitability ratios to gauge capital structure and balance-sheet health.",
+      },
+    ],
+    engineeringDecisions: [
+      "Combined Vertical (Common-Size) analysis with Horizontal trend indexing so margin shifts and operating cost proportions are comparable across revenue cycles.",
+      "Used a 3-step DuPont decomposition to separate genuine operational efficiency from capital-structure leverage effects in ROE.",
+    ],
+    outcomes: [
+      "Evaluated revenue growth trajectories, cost structure shifts, and margin resilience from audited CSE: HAYC financials.",
+      "Isolated operational profitability and financial leverage drivers across multi-year liquidity, solvency, efficiency, and ROE profiles.",
+    ],
+    links: {
+      repository: "https://github.com/andbandu",
+    },
+  },
+  {
+    slug: "prefect-etl-pipeline",
+    code: "PRJ-06",
+    title: "Automated API Data Ingestion & Schema Validation Pipeline",
+    subtitle:
+      "Prefect-orchestrated ETL workflow normalizing nested REST JSON into Pandera-validated PyArrow Parquet datasets",
+    year: "2026",
+    updatedAt: "2026-11-10",
+    status: "Production",
+    featured: true,
+    primaryDiscipline: "data-engineering",
+    disciplines: ["data-engineering", "software-engineering", "devops"],
+    summary:
+      "End-to-end ETL workflow orchestrated with Prefect to ingest nested REST API payloads, normalize hierarchical JSON records via Pandas, enforce strict Pandera schema validation gates, and write standardized Parquet datasets via PyArrow on an hourly Asia/Colombo Cron schedule.",
+    problem:
+      "Nested REST API feeds frequently introduce irregular JSON shapes, unexpected nulls, type drift, or malformed strings that corrupt downstream analytical tables if ingested unchecked.",
+    solution:
+      "Engineered a Prefect Cron-scheduled pipeline (`Asia/Colombo` with UTC ingestion timestamps) combining Pandas normalization, strict Pandera data-contract validation gates, and PyArrow columnar Parquet output.",
+    image: {
+      src: "/projects/prefect-etl-pipeline.jpg",
+      alt: "Prefect ETL monitoring pipeline showing REST API ingestion, Pandas normalization, Pandera validation gates, and PyArrow Parquet sink",
+    },
+    impactMetric: { label: "Schedule", value: "Hourly Cron" },
+    metrics: [
+      { label: "Orchestration", value: "Prefect Cron" },
+      { label: "Validation", value: "Pandera Gates" },
+      { label: "Format", value: "PyArrow Parquet" },
+      { label: "Audit Time", value: "Asia/Colombo · UTC" },
+    ],
+    stack: ["Python", "Prefect", "Pandas", "Pandera", "PyArrow", "Parquet"],
+    architecture: [
+      {
+        stage: "01 Extract",
+        component: "Hourly Prefect Cron Flow",
+        detail:
+          "Triggers hourly under `Asia/Colombo` Cron scheduling, fetching nested REST API payloads with UTC ingestion timestamps.",
+      },
+      {
+        stage: "02 Transform",
+        component: "Pandas JSON Normalization",
+        detail:
+          "Flattens and normalizes hierarchical JSON records into consistent tabular column structures.",
+      },
+      {
+        stage: "03 Validate",
+        component: "Pandera Schema Gates",
+        detail:
+          "Enforces data types, non-null constraints, regex patterns, uniqueness, and numeric range checks prior to persistence.",
+      },
+      {
+        stage: "04 Load",
+        component: "PyArrow Parquet Sink",
+        detail:
+          "Writes verified datasets cleanly to standardized columnar Parquet files via PyArrow.",
+      },
+    ],
+    engineeringDecisions: [
+      "Placed automated Pandera quality gates strictly ahead of storage writes so invalid types, duplicate keys, or regex mismatches fail fast before hitting Parquet output.",
+      "Paired `Asia/Colombo` Prefect Cron execution with explicit UTC ingestion timestamps for unambiguous pipeline auditability.",
+    ],
+    outcomes: [
+      "Automated end-to-end ingestion of nested REST payloads into typed, standardized Parquet datasets.",
+      "Protected downstream storage with automated type, non-null, regex, uniqueness, and numeric range contract enforcement.",
+    ],
+    links: {
+      repository: "https://github.com/andbandu",
+    },
+  },
+  {
+    slug: "retail-pos-eda",
+    code: "PRJ-07",
+    title: "Retail Transaction Data Cleansing & Exploratory Analysis",
+    subtitle:
+      "Deterministic Python & Pandas data wrangling pipeline standardizing 10,000 POS records for revenue EDA",
+    year: "2025",
+    updatedAt: "2026-08-05",
+    status: "Active",
+    featured: false,
+    primaryDiscipline: "data-analytics",
+    disciplines: ["data-analytics", "data-engineering"],
+    summary:
+      "Cleaned and standardized a 10,000-record retail point-of-sale transaction dataset containing missing fields, corrupted entries, and inconsistent date formats using deterministic business rules and Pandas EDA.",
+    problem:
+      "Raw 10,000-row POS transaction extracts contained corrupted values, mixed date representations, and missing price/quantity/total cells that skewed category reporting.",
+    solution:
+      "Implemented a reproducible Python & Pandas cleansing workflow applying deterministic cross-field business rules to reconstruct missing pricing, quantity, and revenue columns ahead of product and revenue trend EDA.",
+    image: {
+      src: "/projects/retail-pos-eda.jpg",
+      alt: "Retail POS transaction cleansing and exploratory analysis UI showing 10,000-record quality audit and category revenue distribution",
+    },
+    impactMetric: { label: "Dataset", value: "10,000 rows" },
+    metrics: [
+      { label: "Records", value: "10,000 POS" },
+      { label: "Stack", value: "Python · Pandas" },
+      { label: "Imputation", value: "Deterministic" },
+      { label: "Analysis", value: "Revenue EDA" },
+    ],
+    stack: ["Python", "Pandas", "Data Wrangling", "Exploratory Data Analysis"],
+    architecture: [
+      {
+        stage: "01 Audit",
+        component: "Raw POS Profiling",
+        detail:
+          "Cataloged missing fields, corrupted records, and mixed date formats across the 10,000-record dataset.",
+      },
+      {
+        stage: "02 Repair",
+        component: "Deterministic Rule Engine",
+        detail:
+          "Reconstructed missing unit pricing, quantity, and line-item revenue cleanly from relational arithmetic constraints.",
+      },
+      {
+        stage: "03 Standardize",
+        component: "Pandas Type & Date Pipeline",
+        detail:
+          "Normalized timestamps and numeric dtypes into an analysis-ready Pandas dataframe.",
+      },
+      {
+        stage: "04 Explore",
+        component: "Product & Revenue EDA",
+        detail:
+          "Analyzed category contribution, SKU performance, and temporal revenue patterns across cleansed transactions.",
+      },
+    ],
+    engineeringDecisions: [
+      "Used deterministic unit-price × quantity arithmetic rather than statistical guesswork to recover missing transactional figures without distorting totals.",
+      "Preserved clear cleansing transformation stages in Pandas so every standardized metric can be audited back to raw POS inputs.",
+    ],
+    outcomes: [
+      "Turned a noisy 10,000-record POS extract with inconsistent dates and gaps into an auditable analytical dataset.",
+      "Surfaced reliable product performance rankings and temporal revenue trends via structured exploratory analysis.",
+    ],
+    links: {
+      repository: "https://github.com/andbandu",
+    },
+  },
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {
