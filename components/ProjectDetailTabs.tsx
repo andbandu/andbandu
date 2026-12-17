@@ -1,15 +1,28 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import type { Project } from "@/data/projects";
+import { useIsClient, useReducedMotion, WebGLErrorBoundary } from "./CanvasUtils";
+
+const Architecture3DGraph = dynamic(
+  () =>
+    import("./Architecture3DGraph").then((mod) => mod.Architecture3DGraph),
+  { ssr: false }
+);
 
 type CaseTab = "overview" | "architecture" | "outcomes";
 
 export function ProjectDetailTabs({ project }: { project: Project }) {
   const [tab, setTab] = useState<CaseTab>("overview");
+  const [activeStageIdx, setActiveStageIdx] = useState(0);
+  const isClient = useIsClient();
+  const reducedMotion = useReducedMotion();
+  const safeStageIdx = Math.min(activeStageIdx, Math.max(0, project.architecture.length - 1));
+  const activeStage = project.architecture[safeStageIdx];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {/* Metrics Strip */}
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {project.metrics.map((metric) => (
@@ -99,23 +112,56 @@ export function ProjectDetailTabs({ project }: { project: Project }) {
       )}
 
       {tab === "architecture" && (
-        <div className="animate-panel-in grid gap-3 rounded-2xl border border-[#1e1e22] bg-[#0a0a0c] p-5 sm:grid-cols-2 sm:p-6">
-          {project.architecture.map((node) => (
-            <div
-              key={node.stage}
-              className="rounded-xl border border-[#18181b] bg-black p-3.5"
-            >
-              <p className="font-mono text-[11px] text-[#F04E4E]">
-                {node.stage}
-              </p>
-              <h3 className="mt-1 text-sm font-medium text-white">
-                {node.component}
-              </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#A3A3A3]">
-                {node.detail}
-              </p>
+        <div className="animate-panel-in space-y-3 rounded-2xl border border-[#1e1e22] bg-[#0a0a0c] p-4 sm:p-5">
+          {/* Interactive 3D Data-Flow Topology */}
+          <div className="relative h-[116px] overflow-hidden rounded-xl border border-[#18181b] bg-[#050507] sm:h-[124px]">
+            <div className="pointer-events-none absolute inset-x-3 top-2 z-10 flex items-center justify-between gap-2 font-mono text-[10px]">
+              <span className="truncate text-[#d4d4d4]">
+                <span className="text-[#F04E4E]">{activeStage?.stage}</span>
+                {activeStage ? ` · ${activeStage.component}` : ""}
+              </span>
+              <span className="shrink-0 text-[#737373]">3D Topology</span>
             </div>
-          ))}
+            {isClient && (
+              <WebGLErrorBoundary>
+                <Architecture3DGraph
+                  nodes={project.architecture}
+                  activeIndex={safeStageIdx}
+                  onSelectStage={setActiveStageIdx}
+                  reducedMotion={reducedMotion}
+                />
+              </WebGLErrorBoundary>
+            )}
+          </div>
+
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            {project.architecture.map((node, idx) => {
+              const isSelected = idx === safeStageIdx;
+              return (
+                <button
+                  key={node.stage}
+                  type="button"
+                  onClick={() => setActiveStageIdx(idx)}
+                  onMouseEnter={() => setActiveStageIdx(idx)}
+                  className={`rounded-xl border p-3 text-left transition-colors ${
+                    isSelected
+                      ? "border-[#F04E4E]/75 bg-[#0f0f13]"
+                      : "border-[#18181b] bg-black hover:border-[#2e2e35]"
+                  }`}
+                >
+                  <p className="font-mono text-[11px] text-[#F04E4E]">
+                    {node.stage}
+                  </p>
+                  <h3 className="mt-0.5 text-sm font-medium text-white">
+                    {node.component}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#A3A3A3]">
+                    {node.detail}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 

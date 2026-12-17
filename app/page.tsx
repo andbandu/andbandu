@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="relative flex min-h-dvh w-full flex-col justify-between overflow-x-hidden bg-black text-white lg:h-dvh lg:overflow-hidden">
+    <div className="relative z-10 flex min-h-dvh w-full flex-col justify-between overflow-x-hidden bg-transparent text-white lg:h-dvh lg:overflow-hidden">
       <JsonLd data={buildPersonJsonLd()} />
       <JsonLd data={buildWebsiteJsonLd()} />
 
@@ -34,54 +34,29 @@ export default function HomePage() {
         <PageTransitionShell className="relative flex flex-1 flex-col justify-between">
           <GeometricAccents />
 
-          {/* Center Chiaroscuro Portrait — Large Full-Screen Responsive Integration */}
+          {/* Center Chiaroscuro Portrait — Large Full-Screen Transparent Cutout Over R3F Depth */}
           <div className="pointer-events-none relative mx-auto -mt-2 flex w-full max-w-[460px] justify-center sm:-mt-4 sm:max-w-[560px] md:max-w-[620px] lg:absolute lg:inset-x-0 lg:top-0 lg:-bottom-44 lg:z-0 lg:mt-0 lg:max-w-none lg:items-end xl:-bottom-48">
             <div
-              className="animate-aura-pulse pointer-events-none absolute inset-x-[18%] top-[12%] bottom-[18%] rounded-full bg-[radial-gradient(circle_at_50%_42%,rgba(240,78,78,0.09),rgba(34,211,238,0.04)_45%,transparent_72%)] blur-2xl"
-              aria-hidden="true"
-            />
-            <div
               className="animate-portrait-reveal relative aspect-[5/4] w-full sm:aspect-[4/3] lg:h-[114dvh] lg:w-[min(152dvh,96vw)] lg:max-w-[1680px] lg:-translate-x-4 xl:-translate-x-6 2xl:max-w-[1900px]"
-            style={{
-              WebkitMaskImage:
-                "radial-gradient(ellipse 74% 90% at 48% 62%, black 58%, transparent 100%)",
-              maskImage:
-                "radial-gradient(ellipse 74% 90% at 48% 62%, black 58%, transparent 100%)",
-            }}
-          >
-            <Image
-              src={SITE_PROFILE.portrait}
-              alt={`${SITE_PROFILE.name} — ${SITE_PROFILE.roleTagline}`}
-              fill
-              preload
-              fetchPriority="high"
-              quality={100}
-              sizes="(max-width: 640px) 460px, (max-width: 1024px) 620px, 1900px"
-              className="scale-[1.18] object-cover object-[50%_22%] lg:scale-100 lg:object-contain lg:object-bottom"
-            />
-            {/* Seamless #000000 edge feathering on all sides */}
-            <div
-              className="absolute inset-0 shadow-[inset_0_0_40px_12px_#000000]"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black via-black/50 to-transparent lg:h-16"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-black to-transparent lg:h-16"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-black to-transparent lg:w-20"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-black to-transparent lg:w-24"
-              aria-hidden="true"
-            />
+              style={{
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, black 82%, transparent 100%)",
+                maskImage:
+                  "linear-gradient(to bottom, black 82%, transparent 100%)",
+              }}
+            >
+              <Image
+                src={SITE_PROFILE.portrait}
+                alt={`${SITE_PROFILE.name} — ${SITE_PROFILE.roleTagline}`}
+                fill
+                preload
+                fetchPriority="high"
+                quality={100}
+                sizes="(max-width: 640px) 460px, (max-width: 1024px) 620px, 1900px"
+                className="scale-[1.18] object-cover object-[50%_22%] lg:scale-100 lg:object-contain lg:object-bottom"
+              />
+            </div>
           </div>
-        </div>
 
           {/* Full-Width 3-Column Responsive Content Grid */}
           <div className="relative z-10 grid flex-1 grid-cols-1 items-center gap-8 py-4 sm:py-6 md:grid-cols-2 md:gap-10 lg:grid-cols-12 lg:gap-6 lg:py-0">

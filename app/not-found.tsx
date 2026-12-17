@@ -8,7 +8,7 @@ import { PAGE_GUTTER_X } from "@/lib/layout";
 
 export default function NotFound() {
   return (
-    <div className="relative flex min-h-dvh w-full flex-col justify-between overflow-x-hidden bg-black text-white lg:h-dvh lg:overflow-hidden">
+    <div className="relative z-10 flex min-h-dvh w-full flex-col justify-between overflow-x-hidden bg-transparent text-white lg:h-dvh lg:overflow-hidden">
       <PortfolioHeader />
 
       <main

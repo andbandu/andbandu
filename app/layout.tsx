@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { AmbientCanvasMount } from "@/components/AmbientCanvasMount";
 import { PageScrollNavigator } from "@/components/PageScrollNavigator";
 import { SITE_PROFILE } from "@/data/profile";
 import "./globals.css";
@@ -133,6 +134,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <AmbientCanvasMount />
         <PageScrollNavigator />
         {children}
       </body>

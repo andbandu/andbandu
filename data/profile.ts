@@ -44,7 +44,7 @@ export const SITE_PROFILE = {
   location: "Kiribathgoda, SL",
   availability: "Available for full-stack roles and scalable product builds",
   email: "hi@andbandu.com",
-  portrait: "/images/lakshitha-hero.jpg",
+  portrait: "/images/lakshitha-hero.webp",
   cvUrl: "/Lakshitha_sahabandu_cv.pdf",
   copyrightYear: "2026",
   bioShort:

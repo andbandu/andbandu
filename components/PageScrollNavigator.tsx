@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { getSectionIndex, SITE_SECTIONS } from "@/lib/layout";
+import { SCENE_SIGNAL } from "@/lib/sceneSignal";
 
 const WHEEL_THRESHOLD = 55;
 const BOUNDARY_WHEEL_THRESHOLD = 110;
@@ -79,6 +80,8 @@ export function PageScrollNavigator() {
 
       lockedUntilRef.current = now + NAV_COOLDOWN_MS;
       wheelAccumRef.current = 0;
+      SCENE_SIGNAL.scrollProgress = 0;
+      SCENE_SIGNAL.scrollImpulse = delta;
 
       const transitionType = delta > 0 ? "scroll-down" : "scroll-up";
       router.push(SITE_SECTIONS[targetIndex].href, {
@@ -140,11 +143,17 @@ export function PageScrollNavigator() {
       }
       wheelTimerRef.current = window.setTimeout(() => {
         wheelAccumRef.current = 0;
+        SCENE_SIGNAL.scrollProgress = 0;
       }, WHEEL_ACCUM_RESET_MS);
 
       const threshold = isLockedViewport
         ? WHEEL_THRESHOLD
         : BOUNDARY_WHEEL_THRESHOLD;
+
+      SCENE_SIGNAL.scrollProgress = Math.max(
+        -1,
+        Math.min(1, wheelAccumRef.current / threshold)
+      );
 
       if (Math.abs(wheelAccumRef.current) >= threshold) {
         navigateByOffset(direction);
