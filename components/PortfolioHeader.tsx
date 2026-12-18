@@ -10,7 +10,13 @@ import {
   PAGE_GUTTER_X,
   SITE_SECTIONS,
 } from "@/lib/layout";
-import { GithubIcon, LinkedinIcon, TwitterIcon } from "./SocialIcons";
+import {
+  BuyMeACoffeeIcon,
+  GithubIcon,
+  LinkedinIcon,
+  TwitterIcon,
+  YoutubeIcon,
+} from "./SocialIcons";
 
 export function PortfolioHeader({ fullWidth = true }: { fullWidth?: boolean }) {
   const pathname = usePathname();
@@ -190,7 +196,7 @@ export function PortfolioHeader({ fullWidth = true }: { fullWidth?: boolean }) {
               </a>
             </div>
 
-            <div className="flex items-center gap-5">
+            <div className="flex flex-wrap items-center gap-5">
               <a
                 href={SITE_PROFILE.socials.github}
                 target="_blank"
@@ -199,6 +205,24 @@ export function PortfolioHeader({ fullWidth = true }: { fullWidth?: boolean }) {
               >
                 <GithubIcon className="h-4 w-4" />
                 <span>github.com/andbandu</span>
+              </a>
+              <a
+                href={SITE_PROFILE.socials.buyMeACoffee}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-[#FBBF24]"
+              >
+                <BuyMeACoffeeIcon className="h-4 w-4 text-[#FBBF24]" />
+                <span>Buy me a coffee</span>
+              </a>
+              <a
+                href={SITE_PROFILE.socials.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="hover:text-[#F04E4E]"
+              >
+                <YoutubeIcon className="h-4 w-4" />
               </a>
               <a
                 href={SITE_PROFILE.socials.linkedin}

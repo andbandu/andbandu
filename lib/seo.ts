@@ -48,6 +48,8 @@ export function buildPersonJsonLd() {
       SITE_PROFILE.socials.github,
       SITE_PROFILE.socials.linkedin,
       SITE_PROFILE.socials.twitter,
+      SITE_PROFILE.socials.youtube,
+      SITE_PROFILE.socials.buyMeACoffee,
     ],
   };
 }

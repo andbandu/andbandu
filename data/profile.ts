@@ -59,8 +59,10 @@ export const SITE_PROFILE = {
     github: "https://github.com/andbandu",
     linkedin: "https://linkedin.com/in/andbandu",
     twitter: "https://x.com/andbandu",
+    youtube: "https://www.youtube.com/@andbandu",
     instagram: "https://instagram.com/andbandu",
     facebook: "https://facebook.com/andbandu",
+    buyMeACoffee: "https://buymeacoffee.com/andbandu",
   },
   experience: [
     {

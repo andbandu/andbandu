@@ -6,6 +6,7 @@ import { GeometricAccents } from "@/components/GeometricAccents";
 import { JsonLd } from "@/components/JsonLd";
 import { PageTransitionShell } from "@/components/PageTransitionShell";
 import { PortfolioHeader } from "@/components/PortfolioHeader";
+import { BuyMeACoffeeIcon, YoutubeIcon } from "@/components/SocialIcons";
 import { SITE_PROFILE } from "@/data/profile";
 import { PAGE_GUTTER_X } from "@/lib/layout";
 import { absoluteUrl, buildBreadcrumbJsonLd } from "@/lib/seo";
@@ -99,7 +100,7 @@ export default function ContactPage() {
               </div>
             </dl>
 
-            <div className="pt-2">
+            <div className="flex flex-wrap items-center gap-5 pt-2">
               <a
                 href={SITE_PROFILE.cvUrl}
                 download="Lakshitha_sahabandu_cv.pdf"
@@ -107,6 +108,24 @@ export default function ContactPage() {
               >
                 <span>Download CV</span>
                 <Download className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href={SITE_PROFILE.socials.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 border-b border-[#26262a] pb-1 text-xs font-medium text-[#D4D4D4] transition-colors hover:border-[#F04E4E] hover:text-white"
+              >
+                <YoutubeIcon className="h-3.5 w-3.5 text-[#F04E4E]" />
+                <span>YouTube (@andbandu)</span>
+              </a>
+              <a
+                href={SITE_PROFILE.socials.buyMeACoffee}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 border-b border-[#26262a] pb-1 text-xs font-medium text-[#D4D4D4] transition-colors hover:border-[#FBBF24] hover:text-[#FBBF24]"
+              >
+                <BuyMeACoffeeIcon className="h-3.5 w-3.5 text-[#FBBF24]" />
+                <span>Buy me a coffee</span>
               </a>
             </div>
           </div>
